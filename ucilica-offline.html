@@ -206,6 +206,8 @@ main{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:
 .bilgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;width:100%;max-width:900px}
 .bilp{border:none;background:var(--card);border-radius:18px;padding:6px;box-shadow:0 0 0 3px var(--line) inset;display:flex;flex-direction:column;gap:4px;cursor:pointer;font:600 14px var(--body);color:var(--ink)}
 .bilp img{width:100%;border-radius:12px;aspect-ratio:1.2;object-fit:contain;background:#fffdf7}
+.dtrhud{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font:700 clamp(20px,3.6vw,28px) var(--display)}.dtrhud .dtt b{color:var(--c);font-size:1.3em}.dtrhud .dte i{font-style:normal;opacity:.25}.dtrhud .dte i.on{opacity:1}.dtrhud .dth{color:#ff4f8f;letter-spacing:2px}
+.dtrbox canvas{touch-action:none;border-radius:18px}
 .ptab{width:100%;max-width:640px;border-collapse:collapse;font-size:18px;background:var(--card);border-radius:16px;overflow:hidden}
 .ptab td,.ptab th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
 .ptab td.n{text-align:right;font-variant-numeric:tabular-nums}
@@ -2783,6 +2785,7 @@ function modDino(){menu('Dinosauri',CDI,'Upoznaj dinosaure i igraj se!',[
   {n:'Biljojed ili mesojed',ic:'🌿🍖',go:dinoJede},
   {n:'Pronađi sjenu',ic:'🌑',go:dinoSjena},
   {n:'Tko je veći?',ic:'📏',go:dinoVeci},
+  {n:'Dino trka',ic:'🏃🦖',go:dinoTrka},
   {n:'Zanimljivosti (kviz)',ic:'💡',go:dinoZanimljivo},
   {n:'Dinosauri u Hrvatskoj',ic:'🇭🇷',go:dinoHr}]);}
 let dSeen=load('dseen',[]);
@@ -2810,6 +2813,80 @@ function dinoVeci(){quiz({title:'Tko je veći?',stat:'Dinosauri: veći',back:mod
   return{text:`Koji je dinosaur bio <b>${ask.toUpperCase()}</b>?`,speak:`Koji je dinosaur bio ${ask}? ${dinoName(a)} ili ${dinoName(b)}?`,options:[a,b].map(x=>({v:x.id,html:dinoSVG(x)+`<span class="dname" style="font-size:18px">${x.n}</span>`,cls:'dopt',say:`${dinoName(x)}, dug oko ${String(x.m).replace('.',',')} metara`})),answer:ans.id};}});}
 function dinoZanimljivo(){let last;quiz({title:'Zanimljivosti o dinosaurima',stat:'Dinosauri: zanimljivosti',back:modDino,color:CDI,make:r=>{const pool=DINOS;let d;do{d=pick(pool);}while(d===last);last=d;
   return{text:d.q,speak:d.q,options:dinoOpts(d,LVL?4:3,pool).map(x=>({v:x.id,html:dinoSVG(x),cls:'dopt',say:dinoName(x)})),answer:d.id};}});}
+/* --- Dino trka: trkačka mini-igra (skok držanjem, brzi pad potezom dolje, razmak prepreka prema brzini) --- */
+function dinoTrka(){const w=screen('Dino trka',modDino,CDI);w.appendChild(el('p','hello','Odaberi dinosaura koji će trčati!'));
+  const g=el('div','dgrid');DINOS.filter(d=>d.id!=='ptera').forEach(d=>g.appendChild(button('dtile',dinoSVG(d)+`<span>${d.n}</span>`,()=>{SFX.tap();dinoRun(d);},d.n)));w.appendChild(g);say('Odaberi dinosaura koji će trčati.',{prompt:true});}
+function dinoRun(d){const w=screen('Dino trka',dinoTrka,CDI);
+  const kind=LVL?pick(['broj','slovo']):pick(['broj','broj','slovo']);let target,pool,tSay;
+  if(kind==='broj'){const mx=LVL?20:10;target=String(1+rnd(mx));pool=[...Array(mx+1).keys()].slice(1).map(String);tSay=`broj ${NUMW[+target]}`;}
+  else{const ls=POT_SL.filter(x=>x.length===1&&!/[ČĆĐŠŽ]/.test(x)||LVL);target=pick(ls);pool=ls;const l=LETTERS.find(x=>x[0]===target);tSay=`slovo ${l?l[1]:target}`;}
+  const NEED=5;
+  const hud=el('div','dtrhud');hud.innerHTML=`<span class="dtt">Skupi jaja: <b>${target}</b></span><span class="dte"></span><span class="dth"></span>`;w.appendChild(hud);
+  const box=el('div','canvasbox wide dtrbox');const cv=el('canvas');box.appendChild(cv);w.appendChild(box);
+  w.appendChild(el('p','sub','Dodirni za skok · drži za viši skok · povuci prstom dolje za brzi pad'));
+  const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(dinoSVG(d));
+  const VW=900,VH=400,GYp=330;let ctx,K=1;const dpr=Math.min(2,window.devicePixelRatio||1);
+  let st;function reset(){st={t:0,dist:0,speed:330,y:0,vy:0,on:true,held:false,cut:false,drop:false,inv:0,hearts:3,got:0,obs:[],eggs:[],nextGap:500,parts:[],over:false,shake:0,eggT:1.2};upd();}
+  function upd(){hud.querySelector('.dte').innerHTML=Array.from({length:NEED},(_,i)=>`<i class="${i<st.got?'on':''}">🥚</i>`).join('');hud.querySelector('.dth').textContent='❤'.repeat(st.hearts)+'♡'.repeat(3-st.hearts);}
+  reset();
+  function size(){const rc=cv.getBoundingClientRect();if(rc.width<20)return false;cv.width=Math.round(rc.width*dpr);cv.height=Math.round(rc.width*dpr*VH/VW);ctx=cv.getContext('2d');K=cv.width/VW;return true;}
+  const DX=150,DW=150,DH=108;
+  const dinoBoxes=()=>{const y=GYp-st.y;return[[DX+30,y-78,70,46],[DX+92,y-100,44,34],[DX+40,y-40,50,36]];};
+  function spawnObs(){const big=Math.random()<(LVL?.45:.3);const kind=Math.random()<.5?'rock':'fern';const ow=big?66:42,oh=big?60:42;
+    st.obs.push({x:VW+40,w:ow,h:oh,kind});
+    const minGap=Math.round(ow*st.speed/60*1.35+230),maxGap=Math.round(minGap*1.5);st.nextGap=minGap+Math.random()*(maxGap-minGap);}
+  function spawnEgg(){const ok=Math.random()<.5;let lab=target;if(!ok){do{lab=pick(pool);}while(lab===target);}const high=Math.random()<.45;st.eggs.push({x:VW+60,y:high?GYp-185:GYp-48,lab,ok:lab===target});}
+  function press(){if(st.over)return;st.held=true;if(st.on){st.vy=-(760+st.speed*.25);st.on=false;st.cut=true;st.drop=false;SFX.tap();}}
+  function release(){st.held=false;}
+  function drop(){if(!st.on&&!st.over){st.drop=true;st.vy=Math.max(st.vy,900);}}
+  let sy0=null,sT=0;
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();press();sy0=e.clientY;sT=performance.now();});
+  cv.addEventListener('pointermove',e=>{if(sy0!=null&&e.clientY-sy0>40&&performance.now()-sT<450){drop();sy0=null;}});
+  const up=()=>{sy0=null;release();};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  const key=e=>{if(!document.body.contains(cv)){removeEventListener('keydown',key);removeEventListener('keyup',keyU);return;}if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(!e.repeat)press();}if(e.code==='ArrowDown')drop();};
+  const keyU=e=>{if(e.code==='Space'||e.code==='ArrowUp')release();};addEventListener('keydown',key);addEventListener('keyup',keyU);
+  function hit(a,b){return a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1];}
+  function puff(x,y,c,n=10){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=80+Math.random()*160;st.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,l:.7,c});}}
+  function step(dt){const s=st;if(s.over)return;s.t+=dt;s.speed=Math.min(LVL?640:560,330+s.t*(LVL?9:6));const v=s.speed;s.dist+=v*dt;
+    // skok s promjenjivom visinom (kao Chrome dino) i brzi pad
+    if(!s.on){if(s.cut&&!s.held&&s.vy<-450&&s.y>70){s.vy=-450;s.cut=false;}s.vy+=2300*(s.drop?2.6:1)*dt;s.y-=s.vy*dt;if(s.y<=0){s.y=0;s.vy=0;s.on=true;s.drop=false;s.cut=false;puff(DX+70,GYp,'#d9c3a0',5);}}
+    for(const o of s.obs)o.x-=v*dt;for(const e of s.eggs)e.x-=v*dt;s.obs=s.obs.filter(o=>o.x>-100);s.eggs=s.eggs.filter(e=>e.x>-80&&!e.done);
+    const last=s.obs[s.obs.length-1];if(s.t>1.2&&(!last||VW+40-(last.x+last.w)>=s.nextGap))spawnObs();
+    s.eggT-=dt;if(s.eggT<=0){const near=s.obs.some(o=>Math.abs(o.x-(VW+60))<90);if(!near){spawnEgg();s.eggT=1.1+Math.random()*1.2;}else s.eggT=.2;}
+    if(s.inv>0)s.inv-=dt;if(s.shake>0)s.shake-=dt;
+    const db=dinoBoxes();
+    if(s.inv<=0)for(const o of s.obs){const ob=[o.x+6,GYp-o.h+6,o.w-12,o.h-6];if(db.some(b=>hit(b,ob))){s.hearts--;s.inv=1.3;s.shake=.3;SFX.no();puff(o.x+o.w/2,GYp-o.h/2,'#8a7a6a');stat('Dinosauri: trka',false);upd();
+      if(s.hearts<=0){s.over=true;say('Ups! Idemo ispočetka.');setTimeout(()=>{if(document.body.contains(cv)){reset();say(`Skupi ${NEED} jaja na kojima piše ${tSay}.`);}},1600);}break;}}
+    for(const e of s.eggs){if(e.done)continue;const eb=[e.x-24,e.y-32,48,62];if(db.some(b=>hit(b,eb))){e.done=true;
+      if(e.ok){s.got++;SFX.ok();puff(e.x,e.y,'#ffd84d',14);stat('Dinosauri: trka',true);upd();if(s.got>=NEED){s.over=true;win();}}
+      else{SFX.no();puff(e.x,e.y,'#bbbbbb',8);say(kind==='broj'?`To je ${NUMW[+e.lab]}.`:`To je ${(LETTERS.find(x=>x[0]===e.lab)||[0,e.lab])[1]}.`);missLog('Dinosauri: trka',target);}}}
+    for(const p of s.parts){p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=300*dt;}s.parts=s.parts.filter(p=>p.l>0);}
+  function draw(){const c=ctx,s=st;c.setTransform(K,0,0,K,0,0);if(s.shake>0)c.translate((Math.random()-.5)*10,0);
+    const sk=c.createLinearGradient(0,0,0,VH);sk.addColorStop(0,'#bfe6ff');sk.addColorStop(1,'#fff3d6');c.fillStyle=sk;c.fillRect(-10,0,VW+20,VH);
+    // vulkan i brda
+    const px=(s.dist*.08)%1200;for(const o of[0,1200]){const vx=700-px+o;c.fillStyle='#b9a3c9';c.beginPath();c.moveTo(vx-170,GYp);c.lineTo(vx-40,120);c.lineTo(vx+40,120);c.lineTo(vx+170,GYp);c.fill();c.fillStyle='#ff8a5a';c.beginPath();c.moveTo(vx-40,120);c.quadraticCurveTo(vx,105,vx+40,120);c.lineTo(vx+28,150);c.lineTo(vx+10,135);c.lineTo(vx-12,155);c.lineTo(vx-28,138);c.fill();
+      c.fillStyle='rgba(255,255,255,.7)';for(let k=0;k<3;k++){c.beginPath();c.arc(vx-10+k*16,96-k*18-((s.t*20)%20),12+k*4,0,7);c.fill();}}
+    const hx=(s.dist*.25)%600;c.fillStyle='#a8d88a';for(let o=-1;o<3;o++){c.beginPath();c.ellipse(o*600-hx+200,GYp+10,260,90,0,Math.PI,0);c.fill();}
+    c.fillStyle='#8fcf6e';for(let o=-1;o<4;o++){const x=o*320-((s.dist*.45)%320);c.beginPath();c.moveTo(x,GYp);c.quadraticCurveTo(x+20,GYp-70,x+40,GYp);c.fill();c.beginPath();c.moveTo(x+30,GYp);c.quadraticCurveTo(x+70,GYp-50,x+60,GYp);c.fill();}
+    c.fillStyle='#e9d3a8';c.fillRect(-10,GYp,VW+20,VH-GYp);c.fillStyle='#c9ad7a';c.fillRect(-10,GYp,VW+20,5);c.fillStyle='#d7bd8c';for(let i=0;i<14;i++){const x=((i*97-s.dist)%VW+VW)%VW;c.beginPath();c.ellipse(x,GYp+20+(i%3)*14,6+(i%2)*4,3,0,0,7);c.fill();}
+    // prepreke
+    for(const o of s.obs){const x=o.x,y=GYp;if(o.kind==='rock'){c.fillStyle='#8f8597';c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+2,y-o.h,x+o.w*.45,y-o.h);c.quadraticCurveTo(x+o.w,y-o.h*.9,x+o.w,y);c.closePath();c.fill();c.strokeStyle='#4a4058';c.lineWidth=3;c.stroke();c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.ellipse(x+o.w*.35,y-o.h*.7,o.w*.15,o.h*.1,-.5,0,7);c.fill();}
+      else{c.fillStyle='#3f8a3f';c.strokeStyle='#1f4a1f';c.lineWidth=2.5;for(let k=0;k<5;k++){const bx=x+o.w*(.15+k*.18);c.beginPath();c.moveTo(bx-6,y);c.lineTo(bx,y-o.h*(.7+(k%2)*.3));c.lineTo(bx+6,y);c.closePath();c.fill();c.stroke();}}}
+    // jaja
+    for(const e of s.eggs){const bob=Math.sin(s.t*4+e.x*.02)*4;c.save();c.translate(e.x,e.y+bob);c.fillStyle='#fffaf0';c.strokeStyle='#b8a07a';c.lineWidth=3;c.beginPath();c.ellipse(0,0,24,31,0,0,7);c.fill();c.stroke();
+      c.fillStyle='#f6c8a8';for(const[a,b2]of[[-12,-14],[13,10],[-8,16]]){c.beginPath();c.arc(a,b2,4,0,7);c.fill();}
+      c.fillStyle='#5a2a5a';c.font='700 30px Fredoka,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(e.lab,0,2);c.restore();}
+    // dinosaur
+    const y=GYp-s.y;if(!(s.inv>0&&Math.floor(s.t*12)%2)){c.save();const bobR=s.on?Math.abs(Math.sin(s.t*14))*4:0;const tilt=s.on?0:Math.max(-.2,Math.min(.15,s.vy/3000));c.translate(DX+DW/2,y-bobR);c.rotate(tilt);c.drawImage(img,-DW/2,-DH,DW,DH);c.restore();}
+    c.fillStyle='rgba(0,0,0,.12)';c.beginPath();c.ellipse(DX+DW/2,GYp+4,50*(1-Math.min(.6,s.y/300)),6,0,0,7);c.fill();
+    for(const p of s.parts){c.globalAlpha=Math.max(0,p.l/.7);c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,4,0,7);c.fill();}c.globalAlpha=1;}
+  function win(){addStar(3);confetti(130);SFX.win&&SFX.win();const c=el('div','card');c.appendChild(el('div','emo','🦖🥚'));c.appendChild(el('div','word','Bravo, Leona!'));c.appendChild(el('p','sub',`Skupila si ${NEED} jaja. Dobila si 3 ⭐`));
+    const r=el('div','row');r.appendChild(button('btn','Još jednom',()=>dinoRun(d)));r.appendChild(button('btn soft','Drugi dinosaur',()=>dinoTrka()));c.appendChild(r);w.appendChild(c);c.scrollIntoView({behavior:'smooth'});
+    say(`Bravo Leona! Skupila si sva jaja. ${d.n} je jako sretan.`);}
+  let lastT=0;function loop(now){if(!document.body.contains(cv))return;if(!ctx&&!size()){requestAnimationFrame(loop);return;}const dt=Math.min(1/30,lastT?(now-lastT)/1000:0);lastT=now;step(dt);draw();requestAnimationFrame(loop);}
+  window.__dino={get st(){return st},step,press,release,drop};
+  requestAnimationFrame(loop);say(`Skupi ${NEED} jaja na kojima piše ${tSay}. Preskači kamenje i grmlje. Drži prst za viši skok.`,{prompt:true});}
+
 function dinoHr(){const w=screen('Dinosauri u Hrvatskoj',modDino,CDI);const c=el('div','card');c.appendChild(el('div','emo','🦶🇭🇷'));c.appendChild(el('div','word','Tragovi na Brijunima'));
   const t='Znaš li da su i u Hrvatskoj živjeli dinosauri? Na Brijunima i na drugim mjestima u Istri pronađeni su pravi otisci njihovih stopala u kamenu. Stari su više od sto milijuna godina! Kad posjetiš Brijune, možeš ih vidjeti svojim očima.';
   c.appendChild(el('p','dfact',t));c.appendChild(button('btn soft','🔊 Poslušaj',()=>say(t)));c.appendChild(button('btn','Kviz zanimljivosti ▶',dinoZanimljivo));w.appendChild(c);say(t);stat('Dinosauri: hrvatska',true);}
