@@ -372,6 +372,14 @@ main{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:
 @media (max-width:560px){.mrz{width:min(80vw,300px)}}
 .satsvg{width:min(78vw,300px);height:auto;touch-action:manipulation}
 .daystrip{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.daystrip span{min-width:96px;padding:10px 8px;border-radius:16px;background:var(--card);box-shadow:0 0 0 3px var(--line) inset;font:700 20px var(--display);display:flex;flex-direction:column;align-items:center;gap:2px}.daystrip small{font:600 14px var(--body);color:var(--muted)}.daystrip .tod{background:#fff3bf}.daystrip .q{background:#ffe3ef;color:var(--c)}
+.pathlist{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}.pathstop{position:relative;width:118px;background:var(--card);border-radius:24px;box-shadow:0 0 0 3px var(--line) inset,0 5px 0 var(--line);padding:16px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:6px}.pathstop .pi{font-size:48px;line-height:1.1}.pathstop small{font:600 15px var(--display);color:var(--muted);white-space:nowrap}.pathstop .pn{position:absolute;top:-8px;left:-6px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 18px var(--display)}
+.btn.big{font-size:30px;min-height:76px;padding:14px 44px}
+.skg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;width:100%;max-width:980px}.skc{border:none;cursor:pointer;color:#fff;border-radius:32px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 7px 0 rgba(0,0,0,.2)}.skc:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.2)}.skc .e{font-size:78px;line-height:1.1}.skc b{font:700 30px var(--display)}.skc .skb{width:80%;height:14px;border-radius:9px;background:rgba(255,255,255,.35);overflow:hidden}.skc .skb i{display:block;height:100%;background:#ffd43b;border-radius:9px}.skc small{font:600 17px var(--display)}
+@media (max-width:560px){.skc{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:16px;text-align:left;justify-items:start;align-items:center;padding:16px 20px}.skc .e{grid-row:1/4;font-size:64px}.skc b{font-size:26px}.skc .skb{width:100%}}
+.mst{display:flex;gap:3px;font-size:22px;line-height:1}.mst i{font-style:normal;color:var(--line)}.mst i.on{color:var(--star)}
+.plv{font:600 16px var(--display);color:var(--muted)}
+.pricatx{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center}.pw{border:none;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:6px 8px;min-height:48px;border-radius:14px;cursor:pointer}.pw.on{background:#fff3bf}
+.bkc{align-items:stretch;text-align:left}.bkta{width:100%;min-height:90px;font:14px monospace;border-radius:12px;border:2px solid var(--line);padding:8px}
 </style>
 </head>
 <body>
@@ -593,7 +601,7 @@ function menu(title,color,intro,items,back){const w=screen(title,back||home,colo
   w.appendChild(g);say(intro,{prompt:true});}
 
 /* generic quiz: 5 rounds */
-function quiz(cfg){let round=0,score=0;const P=pathCtx;const N=P?2:(cfg.rounds||5);const back=P?()=>{pathCtx=null;home();}:cfg.back;
+function quiz(cfg){let round=0,score=0;const P=pathCtx;const N=P?P.rounds:(cfg.rounds||5);const back=P?()=>{pathCtx=null;home();}:cfg.back;
   function next(){if(round>=N)return done();const q=cfg.make(round);const w=screen(P?`Današnji put ${P.i+1}/${P.n}`:cfg.title,back,cfg.color);curLR=null;
     const dots=el('div','dots');for(let i=0;i<N;i++)dots.appendChild(el('i',i<round?'on':''));w.appendChild(dots);
     const p=el('div','prompt');const spk=()=>q.speakFn?q.speakFn():say(q.speak,{prompt:true});p.appendChild(button('ib','🔊',spk,'Ponovi zadatak'));p.appendChild(el('span','',q.text));w.appendChild(p);
@@ -1579,7 +1587,7 @@ function startPath(){const today=new Date().toDateString();let seed=[...today].r
   const pool=[slovaQuiz,glasQuiz,slogQuiz,citajQuiz,brojkeQuiz,zbrojiQuiz,brojiQuiz,usporediQuiz,obliciQuiz,bojeQuiz,zivQuiz,kvizLR,nizQuiz,uljezQuiz,liceQuiz,dobaQuiz,vocQuiz,novacQuiz,satQuiz,redniQuiz,tijeloQuiz,()=>enQuiz(null),mjeseciQuiz,obuciQuiz,semaforQuiz,znakQuiz,suprotnoQuiz,gdjeQuiz,rimeQuiz,tanjurQuiz,alatQuiz,otpadQuiz,danNocQuiz,svemirQuiz];
   const p=pool.slice();for(let i=p.length-1;i>0;i--){const j=Math.floor(rr()*(i+1));[p[i],p[j]]=[p[j],p[i]];}
   const tasks=p.slice(0,5);pathCtx={i:0,n:tasks.length,score:0,next(){this.i++;if(this.i>=this.n)return pathEnd();tasks[this.i]();}};say('Današnji put! Pet kratkih zadataka.');setTimeout(()=>tasks[0](),1300);}
-function pathEnd(){const sc=pathCtx.score,n=pathCtx.n*2;pathCtx=null;if(load('pathDone','')!==new Date().toDateString()){store('pathDays',load('pathDays',0)+1);}store('pathDone',new Date().toDateString());addStar(3);medalCheck('Put');const w=screen('Današnji put',home,'var(--ink)');SFX.win();confetti(200);
+function pathEnd(){const sc=pathCtx.score,n=pathCtx.total;pathCtx=null;if(load('pathDone','')!==new Date().toDateString()){store('pathDays',load('pathDays',0)+1);}store('pathDone',new Date().toDateString());addStar(3);medalCheck('Put');const w=screen('Današnji put',home,'var(--ink)');SFX.win();confetti(200);
   const c=el('div','card');c.appendChild(el('div','emo','🏅'));c.appendChild(el('div','word','Današnji put je gotov!'));c.appendChild(el('p','sub',`Točno iz prve: ${sc} od ${n}. Dobila si i 3 bonus ⭐`));
   c.appendChild(button('btn','Početna',home));w.appendChild(c);say('Bravo Leona! Prešla si današnji put. Dobila si tri bonus zvjezdice!');}
 
@@ -3074,6 +3082,133 @@ function dinoRun(d){const w=screen('Dino trka',dinoTrka,CDI);
 function dinoHr(){const w=screen('Dinosauri u Hrvatskoj',modDino,CDI);const c=el('div','card');c.appendChild(el('div','emo','🦶🇭🇷'));c.appendChild(el('div','word','Tragovi na Brijunima'));
   const t='Znaš li da su i u Hrvatskoj živjeli dinosauri? Na Brijunima i na drugim mjestima u Istri pronađeni su pravi otisci njihovih stopala u kamenu. Stari su više od sto milijuna godina! Kad posjetiš Brijune, možeš ih vidjeti svojim očima.';
   c.appendChild(el('p','dfact',t));c.appendChild(button('btn soft','🔊 Poslušaj',()=>say(t)));c.appendChild(button('btn','Kviz zanimljivosti ▶',dinoZanimljivo));w.appendChild(c);say(t);stat('Dinosauri: hrvatska',true);}
+
+/* ================= PAMETNI PUT, ŠKOLA PO SKUPINAMA, ČITANJE PRIČA, SIGURNOSNA KOPIJA ================= */
+MASC_RX.push(...[['pročitala','pročitao'],['Pročitala','Pročitao'],['vratila','vratio'],['svladala','svladao']].map(([f,m])=>[new RegExp('(^|[^\\wčćšžđČĆŠŽĐ])'+f+'(?![\\wčćšžđ])','g'),m]));
+
+/* --- pogreške se troše: točan odgovor iz prve skida jednu staru pogrešku --- */
+let missNow=false;
+{const _m=missLog;missLog=function(k,a){missNow=true;_m(k,a);};}
+function missHeal(k,a){if(a==null||typeof a==='object')return;const m=load('miss',{});const s=String(a);if(m[k]&&m[k][s]){if(--m[k][s]<=0)delete m[k][s];if(!Object.keys(m[k]).length)delete m[k];store('miss',m);}}
+{const _q=quiz;quiz=function(cfg){const k=cfg.stat||cfg.title,mk=cfg.make;
+  return _q(Object.assign({},cfg,{make:r=>{missNow=false;let q=mk(r);
+    /* u putu za vježbu: traži zadatak koji je već bio pogrešan */
+    if(pathCtx&&pathCtx.why==='vj'&&r<2){const bad=load('miss',{})[k];if(bad)for(let i=0;i<40&&!(bad[String(q.answer)]>0);i++)q=mk(r);}
+    const ok0=q.onOk;q.onOk=()=>{if(!missNow)missHeal(k,q.answer);if(ok0)ok0();};return q;}}));};}
+
+/* --- Današnji put --- */
+const PATH=[[slovaQuiz,'Pronađi slovo','Slova','🔤'],[glasQuiz,'Čitanje: glasovi','Čitanje','👂'],[slogQuiz,'Čitanje: slogovi','Čitanje','📗'],[citajQuiz,'Čitanje: riječi','Čitanje','📗'],[rimeQuiz,'Čitanje: rime','Čitanje','🎶'],
+  [brojkeQuiz,'Pronađi broj','Brojke','🔢'],[usporediQuiz,'Brojke: usporedba','Brojke','⚖️'],[redniQuiz,'Brojke: redni','Brojke','🥇'],[zbrojiQuiz,'Zbrajanje','Računanje','➕'],[oduzmiQuiz,'Oduzimanje','Računanje','➖'],[brojiQuiz,'Prebroji','Računanje','🍎'],
+  [obliciQuiz,'Pronađi oblik','Oblici','🔺'],[bojeQuiz,'Pronađi boju','Boje','🎨'],[zivQuiz,'Tko to kaže?','Životinje','🐄'],[kvizLR,'Kviz: miješani','Kviz','❓'],[nizQuiz,'Logika: nizovi','Logika','🧩'],[uljezQuiz,'Logika: uljez','Logika','🧩'],
+  [liceQuiz,'Osjećaji: lica','Osjećaji','😊'],[dobaQuiz,'Svijet: godišnja doba','Svijet oko nas','🍂'],[vocQuiz,'Svijet: voće i povrće','Svijet oko nas','🥕'],[tijeloQuiz,'Svijet: tijelo','Svijet oko nas','🖐️'],[novacQuiz,'Novac','Novac i sat','💶'],[satQuiz,'Sat','Novac i sat','🕒'],
+  [()=>enQuiz(null),'Engleski','Engleski','🇬🇧'],[mjeseciQuiz,'Kalendar','Kalendar','📅'],[semaforQuiz,'Promet','Promet','🚦'],[suprotnoQuiz,'Usporedi','Usporedi','↔️'],[tanjurQuiz,'Zdravlje','Tijelo i zdravlje','🥦'],[alatQuiz,'Zanimanja','Zanimanja','👩‍🚒'],[otpadQuiz,'Otpad','Razvrstaj otpad','♻️'],[svemirQuiz,'Svemir','Svemir','🪐'],
+  [recenice,'Škola: rečenice','Škola','📖'],[lijevoDesno,'Škola: lijevo-desno','Škola','↔️'],[susjedi,'Škola: susjedi brojeva','Škola','🔢'],[citamSlogove,'Škola: čitam slogove','Škola','🔡'],[gdjeGlas,'Škola: gdje je glas','Škola','👂'],[racun10,'Škola: računam','Škola','🐸'],[brojNiz,'Škola: brojevni nizovi','Škola','🔢'],[jucerSutra,'Škola: jučer danas sutra','Škola','📅'],[pathPisi,'Škola: pisanje','Škola','✍️'],
+  [dinoPrepoznaj,'Dinosauri: prepoznaj','Dinosauri','🦕'],[dinoNadji,'Dinosauri: pronađi','Dinosauri','🦖'],[dinoJede,'Dinosauri: biljojed ili mesojed','Dinosauri','🌿'],[dinoSjena,'Dinosauri: sjena','Dinosauri','🌑'],[dinoVeci,'Dinosauri: veći','Dinosauri','📏']];
+const WHY={vj:['💪','Vježbamo'],no:['✨','Novo'],vo:['💖','Voliš'],po:['🔁','Ponavljamo']};
+function pathPisi(){const P=pathCtx;const pool=POT_SL2.filter(c=>!potDone['slova'+c]);const ch=pick(pool.length?pool:POT_SL2);let gone=false;
+  pisi({text:ch,title:P?`Današnji put ${P.i+1}/${P.n}`:'Slovo '+ch,back:()=>{pathCtx=null;home();},next:()=>{if(gone||pathCtx!==P)return;gone=true;P.next();},onDone:()=>{P.score+=P.rounds;potDone['slova'+ch]=1;store('potezi',potDone);}});}
+/* uspjeh u jednoj igri: zadnjih 8 odgovora ako ih ima, inače ukupno */
+function rateOf(k){const st=load('stats',{})[k],n=st?st.ok+st.bad:0;const h=ADL[k]&&ADL[k].h||[];const r=h.length>=4?h.reduce((a,b)=>a+b,0)/h.length:n?st.ok/n:0;return{n,r,last:st&&st.t||0};}
+function pathPick(){const last=load('pathLast',[]);const all=PATH.filter(t=>!HIDDEN.includes(t[2])).map(t=>Object.assign({t},rateOf(t[1])));const out=[];const used=new Set();
+  const add=(x,why)=>{if(!x||used.has(x.t[1])||out.length>=5)return false;used.add(x.t[1]);out.push({t:x.t,why});return true;};
+  const free=l=>{const f=l.filter(x=>!used.has(x.t[1]));const fresh=f.filter(x=>!last.includes(x.t[1]));return fresh.length?fresh:f;};
+  add(pick(free(all.filter(x=>x.n>=5&&x.r>=.7).sort((a,b)=>b.n-a.n).slice(0,8))),'vo');
+  const weak=all.filter(x=>x.n>=3&&x.r<.8&&!used.has(x.t[1])).sort((a,b)=>a.r-b.r);add(weak[0],'vj');
+  add(pick(free(all.filter(x=>x.n===0))),'no');
+  add(weak[1],'vj');
+  add(free(all.filter(x=>x.n>0)).sort((a,b)=>a.last-b.last)[0],'po');
+  let g=0;while(out.length<5&&g++<60)if(!add(pick(free(all)),null)&&free(all).length===0)break;
+  out.forEach(o=>{if(!o.why)o.why=rateOf(o.t[1]).n?'po':'no';});
+  store('pathLast',out.map(o=>o.t[1]));return out;}
+startPath=function(){const T=pathPick();if(!T.length){toast('Sva su područja skrivena.');return;}
+  const w=screen('Današnji put',home,'var(--ink)');w.appendChild(el('p','hello','Danas te čeka:'));const list=el('div','pathlist');
+  T.forEach((o,i)=>{const[e,n]=WHY[o.why];list.appendChild(el('div','pathstop',`<span class="pn">${i+1}</span><span class="pi">${o.t[3]}</span><small>${e} ${n}</small>`));});w.appendChild(list);
+  const go=()=>{pathCtx={i:0,n:T.length,score:0,total:0,get why(){return T[this.i]?T[this.i].why:null;},get rounds(){return this.why==='vj'?3:2;},next(){this.i++;if(this.i>=this.n)return pathEnd();this.run();},run(){this.total+=this.rounds;T[this.i].t[0]();}};pathCtx.run();};
+  const b=button('btn big','▶ Kreni!',()=>{SFX.tap();go();});w.appendChild(b);say(`Današnji put! ${T.length===5?'Pet kratkih zadataka':'Kratki zadaci'}. Dodirni kreni.`,{prompt:true});};
+
+/* --- Škola u tri skupine --- */
+const SKG={
+ pisem:{n:'Pišem',ic:'✍️',c:'#e64980',s:'Pišemo slova, riječi i brojke!',it:[
+  ['Velika slova','✍️',()=>potezi('slova',0),'p:slova'],['Mala slova','a',()=>potezi('mala',0),'p:mala'],['Brojke po potezima','1',()=>potezi('brojke',0),'p:brojke'],['Moje riječi','📝',()=>mojeRijeci(),'p:w'],
+  ['Piši sama','🖍️',()=>pisiSama(),'Škola: piši sama'],['Diktat','👂',()=>diktat(),null],['Precrtaj u mrežici','⋰⋱',()=>mrezica(),'Škola: mrežica'],['Moja bilježnica','📒',()=>biljeznica(),null]]},
+ citam:{n:'Čitam',ic:'📖',c:'#c2255c',s:'Učimo čitati!',it:[
+  ['Gdje je glas?','👂',()=>gdjeGlas(),'Škola: gdje je glas'],['Čitam slogove','LE',()=>citamSlogove(),'Škola: čitam slogove'],['Slogovi u riječ','🧩',()=>slogSlozi(0),'Škola: slogovi u riječ'],['Čitam rečenice','📄',()=>recenice(),'Škola: rečenice'],['Čitam priče','📚',()=>{priceBack=null;modPrice();},'pr']]},
+ racunam:{n:'Računam i mislim',ic:'🧮',c:'#1c7ed6',s:'Računamo i mislimo!',it:[
+  ['Računam','🐸',()=>racun10(),'Škola: računam'],['Susjedi brojeva','7?9',()=>susjedi(),'Škola: susjedi brojeva'],['Brojevni nizovi','🔢',()=>brojNiz(),'Škola: brojevni nizovi'],['Namjesti sat','🕒',()=>namjestiSat(0),'Škola: namjesti sat'],
+  ['Jučer, danas, sutra','📅',()=>jucerSutra(),'Škola: jučer danas sutra'],['Lijevo i desno','↔️',()=>lijevoDesno(),'Škola: lijevo-desno'],['Sudoku sa sličicama','🍎',()=>sudoku(),'Škola: sudoku']]}};
+let skGrp=null;
+/* 0–3 zvjezdice: koliko je igra svladana */
+function mastery(k){if(!k)return null;const lv=(a,b)=>{const p=b?a/b:0;return p>=1?3:p>=.5?2:p>0?1:0;};
+  if(k==='pr'){const d=load('price',{});return lv(PRICE.filter(p=>d[p.id]).length,PRICE.length);}
+  if(k==='p:w')return lv(myWords().filter(x=>potDone['w'+x]).length,Math.min(12,myWords().length));
+  if(k.startsWith('p:')){const g=k.slice(2),it=g==='slova'?POT_SL2:g==='mala'?POT_ML:POT_BR;return lv(it.filter(c=>potDone[g+c]).length,it.length);}
+  const {n,r}=rateOf(k);const ok=(load('stats',{})[k]||{ok:0}).ok;return ok>=25&&r>=.85?3:ok>=10&&r>=.7?2:ok>=3?1:0;}
+const mstar=v=>v==null?'':`<span class="mst" aria-label="${v} od 3">${[1,2,3].map(i=>`<i class="${i<=v?'on':''}">★</i>`).join('')}</span>`;
+modSkola=function(g){if(typeof g==='string')skGrp=g;
+  if(skGrp&&SKG[skGrp]){const G=SKG[skGrp];menu(G.n,G.c,G.s,G.it.map(([n,ic,go])=>({n,ic,go})),()=>{skGrp=null;modSkola();});
+    [...view.querySelectorAll('.tile')].forEach((t,i)=>{const v=mastery(G.it[i][3]);if(v!=null){t.insertAdjacentHTML('beforeend',mstar(v));if(v===3)t.classList.add('done');}});return;}
+  const w=screen('Škola',home,CSK);w.appendChild(el('p','hello','Što ćemo danas vježbati?'));const box=el('div','skg');
+  Object.entries(SKG).forEach(([k,G])=>{const m=G.it.map(x=>mastery(x[3])).filter(v=>v!=null),sum=m.reduce((a,b)=>a+b,0),max=m.length*3;
+    const b=button('skc',`<span class="e">${G.ic}</span><b>${G.n}</b><span class="skb"><i style="width:${Math.round(sum/max*100)}%"></i></span><small>★ ${sum} od ${max}</small>`,()=>{SFX.tap();modSkola(k);},G.n);b.style.background=G.c;box.appendChild(b);});
+  w.appendChild(box);say('Što ćemo danas vježbati? Pišem, čitam, ili računam?',{prompt:true});};
+{const _h=home;home=function(){skGrp=null;_h();};}
+
+/* --- Čitam priče: dijete samo čita, a odabir slike pokazuje je li razumjelo --- */
+const PRICE=[
+ {id:'mis',l:1,t:'Mali miš',ic:'🐭',p:[['MIŠ IMA SIR.','🐭🧀',['🐭🍎','🐱🥛']],['MAČKA SPAVA.','🐱💤',['🐶💤','🐱🐟']],['MIŠ TRČI.','🐭💨',['🐭💤','🐢🌿']],['MIŠ JE DOMA.','🐭🏠',['🐭🌳','🐱🏠']]]},
+ {id:'rina',l:1,t:'Riba Rina',ic:'🐟',p:[['RINA JE RIBA.','🐟',['🐦','🐸']],['RINA PLIVA.','🐟🌊',['🐦☁️','🐌🌿']],['TU JE RAK.','🦀',['🐙','🐚']],['RINA VIDI BROD.','🐟🚢',['🐟🚗','🐙🚢']]]},
+ {id:'zara',l:1,t:'Zara i snijeg',ic:'🐶',p:[['PADA SNIJEG.','🌨️',['☀️','🌈'],'snijeg'],['ZARA TRČI.','🐶💨',['🐶💤','🐱💤']],['ZARA IMA LOPTU.','🐶⚽',['🐶🦴','🐱⚽']],['ZARA JEDE.','🐶🦴',['🐶💨','🐱🐟']],['ZARA SPAVA.','🐶💤',['🐱💤','🐶⚽'],'noc']]},
+ {id:'duga',l:2,t:'Jednorog i duga',ic:'🦄',p:[['JEDNOROG STOJI NA LIVADI.','🦄🌼',['🦄🏠','🐮🌼']],['PADA KIŠA.','🌧️',['❄️','☀️']],['SADA SJA SUNCE.','☀️',['🌙','🌧️']],['NA NEBU JE DUGA.','🌈',['⭐','⚡']],['JEDNOROG IMA KRUNU.','🦄👑',['🦄🎩','🐸👑']]]},
+ {id:'torta',l:2,t:'Bakina torta',ic:'🎂',p:[['BAKA IMA JAJA.','👵🥚',['👵🍎','👴🥚']],['BAKA PEČE TORTU.','👵🎂',['👵🍕','👴🎂']],['PAS GLEDA TORTU.','🐶🎂',['🐱🎂','🐶🦴']],['DJED PIJE ČAJ.','👴🍵',['👴🎂','👵🍵']],['NA TORTI SU JAGODE.','🎂🍓',['🎂🍌','🥧🍇']]]},
+ {id:'dodo',l:2,t:'Dinosaur Dodo',ic:'🦕',p:[['DODO JE MALI DINOSAUR.','🦕',['🐘','🐊']],['DODO JEDE LIŠĆE.','🦕🌿',['🦕🍖','🦕🍰']],['DODO PIJE VODU.','🦕💧',['🦕🌿','🦕🔥']],['TU JE VELIKO JAJE.','🥚',['🍎','🏀']],['U JAJU JE MALA PTICA.','🥚🐥',['🥚🐍','🥚🐢']]]},
+ {id:'sanjke',l:3,t:'Leona na sanjkama',ic:'🛷',p:[['LEONA IDE VAN NA SNIJEG.','👧❄️',['👧🏖️','👧🛏️'],'snijeg'],['OKO VRATA JE TOPLI ŠAL.','🧣',['🧤','👒']],['SANJKE BRZO JURE NIZ BRIJEG.','🛷💨',['🚲💨','🚂💨'],'snijeg'],['U DVORIŠTU JE VELIKI SNJEGOVIĆ.','⛄',['🌳','🚗'],'snijeg'],['DOMA ČEKA TOPLI KAKAO.','☕',['🍦','🍉']]]},
+ {id:'svemir',l:3,t:'Put u svemir',ic:'🚀',p:[['RAKETA LETI PREMA ZVIJEZDAMA.','🚀✨',['✈️☁️','🚁🌳'],'noc'],['NA NEBU JE OKRUGLI MJESEC.','🌕',['☀️','⭐'],'noc'],['U KRATERU ŽIVI ZELENI STVOR.','👽',['👻','🤖'],'noc'],['ZELENI STVOR VOLI SLADOLED.','👽🍦',['👽🍕','🤖🍦'],'noc'],['RAKETA SE VRAĆA NA ZEMLJU.','🚀🌍',['🚀🌙','🚢🌍'],'noc']]},
+ {id:'bozic',l:3,t:'Božić u šumi',ic:'🎄',p:[['VJEVERICA KITI MALI BOR.','🐿️🎄',['🐿️🌰','🦊🎄'],'snijeg'],['ZEC NOSI CRVENU KUGLICU.','🐰🔴',['🐰🔵','🦊🔴'],'snijeg'],['NA VRHU SJAJI ZVIJEZDA.','⭐',['🌙','❄️'],'noc'],['ISPOD BORA JE POKLON.','🎄🎁',['🎄🥕','🌵🎁'],'snijeg'],['MEDVJED SPAVA CIJELU ZIMU.','🐻💤',['🐻🍯','🦉💤'],'noc']]}];
+let priceBack=null;
+function modPrice(){const w=screen('Čitam priče',()=>(priceBack||modSkola)(),'#c2255c');w.appendChild(el('p','hello','Odaberi priču i pročitaj je sama!'));
+  const sw=el('div','seg');let low=load('priceMala',0);[['VELIKA SLOVA',0],['Mala slova',1]].forEach(([n,v])=>{const b=button(v===low?'on':'',n,()=>{low=v;store('priceMala',v);SFX.tap();[...sw.children].forEach((x,k)=>x.classList.toggle('on',k===v));});sw.appendChild(b);});w.appendChild(sw);
+  const d=load('price',{});const g=el('div','tiles');PRICE.forEach((s,i)=>g.appendChild(button('tile'+(d[s.id]?' done':''),`<span style="font-size:64px;line-height:1">${s.ic}</span><span class="nm">${s.t}</span><small class="plv">${d[s.id]?'✔ pročitano':['','lako','srednje','teže'][s.l]}</small>`,()=>{SFX.tap();prica(i,0,{h:0,m:0});},s.t)));w.appendChild(g);
+  say('Odaberi priču i pročitaj je sama!',{prompt:true});}
+function prica(si,pi,rs){const S=PRICE[si];if(pi>=S.p.length)return pricaKraj(si,rs);const[tx0,ans,bad,bg]=S.p[pi];const low=load('priceMala',0);
+  const NM=new Set(['LEONA','ZARA','RINA','DODO']);let up=tx0.split(' ').map((x,i)=>{if(!low)return x==='LEONA'?KX('Leona').toUpperCase():x;const bare=x.replace(/[.,!?]/g,'');const l=bare==='LEONA'?KX('Leona')+x.slice(5):x.toLowerCase();return i===0||NM.has(bare)?l.charAt(0).toUpperCase()+l.slice(1):l;});
+  const w=screen(S.t,modPrice,'#c2255c');const dots=el('div','dots');S.p.forEach((_,i)=>dots.appendChild(el('i',i<pi?'on':'')));w.appendChild(dots);
+  w.appendChild(el('p','sub','Pročitaj pa dodirni pravu sliku. Teška riječ? Dodirni je i čut ćeš je.'));
+  const p=el('div','stxt pricatx');const words=up.map(t=>{const b=el('button','pw');b.type='button';b.textContent=t;b.onclick=()=>{rs.h++;words.forEach(x=>x.classList.toggle('on',x===b));say(t.toLowerCase().replace(/[.,!?]/g,''),{rate:.75});};p.appendChild(b);return b;});w.appendChild(p);
+  const full=up.join(' ').toLowerCase();const row=el('div','opts');row.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';let done=false,miss=0;
+  shuffle([ans,...bad]).forEach(v=>{const b=button('opt',`<span class="recemo">${v}</span>`,()=>{if(done||b.classList.contains('no'))return;
+    if(v!==ans){miss++;rs.m++;b.classList.add('no');SFX.no();stat('Škola: priče',false);say('Pročitaj još jednom, polako.');return;}
+    done=true;b.classList.add('ok');SFX.ok();confetti(40);if(!miss){addStar();stat('Škola: priče',true);}
+    const sc=storyScene(KX(ans),bg);row.replaceWith(sc);const r=el('div','row');const nx=button('btn',pi+1<S.p.length?'Dalje ⟶':'Kraj priče ⟶',()=>prica(si,pi+1,rs));r.appendChild(button('btn soft','🔊 Poslušaj',()=>say(full)));r.appendChild(nx);w.appendChild(r);say(`Tako je! ${full}`);});row.appendChild(b);});
+  w.appendChild(row);if(pi===0)say('Pročitaj pa dodirni pravu sliku. Ako je riječ teška, dodirni je.',{prompt:true});else{if(TTS)TTS.cancel();lastPrompt='Pročitaj pa dodirni pravu sliku.';}}
+function pricaKraj(si,rs){const S=PRICE[si];const d=load('price',{});const first=!d[S.id];d[S.id]=(d[S.id]||0)+1;store('price',d);if(first)addStar(3);const w=screen(S.t,modPrice,'#c2255c');SFX.win();confetti(160);
+  const c=el('div','card');c.appendChild(el('div','emo',S.ic));c.appendChild(el('div','word','Pročitala si cijelu priču!'));c.appendChild(el('p','sub',(rs.h?`Riječi za pomoć: ${rs.h}.`:'Sve bez pomoći!')+(first?' Dobila si 3 bonus ⭐':'')));
+  const r=el('div','row');if(si+1<PRICE.length)r.appendChild(button('btn','Sljedeća priča',()=>prica(si+1,0,{h:0,m:0})));r.appendChild(button('btn soft','Sve priče',modPrice));c.appendChild(r);w.appendChild(c);say(`Bravo Leona! Pročitala si cijelu priču!`);}
+{const _s=modSlikovnice;modSlikovnice=function(){_s();const g=view.querySelector('.tiles');if(!g)return;g.insertBefore(button('tile done',`<span style="font-size:70px;line-height:1">📚</span><span class="nm">Čitam priče sama</span>`,()=>{SFX.tap();priceBack=()=>modSlikovnice();modPrice();},'Čitam priče sama'),g.firstChild);};}
+
+/* --- sigurnosna kopija --- */
+const BPRE='leona-uci-';
+function backupMake(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(BPRE)&&k!==BPRE+'backup')data[k.slice(BPRE.length)]=localStorage.getItem(k);}
+  return{app:'ucilica',v:1,date:Date.now(),kid:localStorage.getItem('ucilica-kid'),data};}
+function backupRead(t){let o;try{o=JSON.parse(String(t).trim());}catch(e){return null;}if(!o||o.app!=='ucilica'||typeof o.data!=='object'||!o.data||Array.isArray(o.data))return null;
+  for(const k in o.data){if(typeof o.data[k]!=='string')return null;try{JSON.parse(o.data[k]);}catch(e){return null;}}if(o.kid!=null){try{const k=JSON.parse(o.kid);if(!k||typeof k.n!=='string')return null;}catch(e){return null;}}return o;}
+function backupRestore(o){const old=backupMake();const put=x=>{Object.keys(localStorage).filter(k=>k.startsWith(BPRE)).forEach(k=>localStorage.removeItem(k));for(const k in x.data)localStorage.setItem(BPRE+k,x.data[k]);if(x.kid)localStorage.setItem('ucilica-kid',x.kid);};
+  try{put(o);return true;}catch(e){try{put(old);}catch(_){}return false;}}
+function backupCard(){const w=view.querySelector('.wrap');if(!w)return;const c=el('div','card bkc');c.appendChild(el('div','lbl','💾 Sigurnosna kopija napretka'));const lb=load('backup',0);const D=t=>{const d=new Date(t);return`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}.`;};
+  const info=el('p','sub',(lb?`Zadnja kopija: ${D(lb)}`:'Kopija još nije napravljena.')+' Sprema zvjezdice, medalje, vrt, bilježnicu i postavke. Kopiju možete vratiti i na drugom uređaju.');c.appendChild(info);
+  const name=()=>{const d=new Date();return`ucilica-kopija-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;};const done=()=>{store('backup',Date.now());info.textContent='Kopija je napravljena. Spremite je na sigurno mjesto.';toast('Kopija je spremna ✔');};
+  const r=el('div','row');r.appendChild(button('btn','⬇️ Spremi kopiju',async()=>{const txt=JSON.stringify(backupMake());
+      try{const f=new File([txt],name(),{type:'application/json'});if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Učilica: kopija napretka'});done();return;}}catch(e){if(e&&e.name==='AbortError')return;}
+      try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=name();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);done();}catch(e){toast('Spremanje nije uspjelo. Pokušajte „Kopiraj kao tekst”.');}}));
+  r.appendChild(button('btn soft','📋 Kopiraj kao tekst',async()=>{const t=JSON.stringify(backupMake());try{await navigator.clipboard.writeText(t);done();}catch(e){ta.style.display='';ta.value=t;ta.select();toast('Označite i kopirajte tekst ispod.');}}));c.appendChild(r);
+  const fi=document.createElement('input');fi.type='file';fi.accept='.json,application/json,text/plain';fi.style.display='none';c.appendChild(fi);
+  const r2=el('div','row');r2.appendChild(button('btn soft','⬆️ Vrati iz datoteke',()=>fi.click()));r2.appendChild(button('btn soft','📥 Vrati iz teksta',()=>{if(ta.style.display==='none'){ta.style.display='';ta.value='';ta.focus();toast('Zalijepite tekst kopije pa ponovno dodirnite gumb.');}else ask(ta.value);}));c.appendChild(r2);
+  const ta=document.createElement('textarea');ta.className='bkta';ta.style.display='none';ta.placeholder='Ovdje zalijepite tekst kopije';c.appendChild(ta);const cf=el('div','row');c.appendChild(cf);
+  fi.addEventListener('change',()=>{const f=fi.files[0];fi.value='';if(!f)return;const rd=new FileReader();rd.onload=()=>ask(rd.result);rd.onerror=()=>toast('Datoteka se ne može pročitati.');rd.readAsText(f);});
+  function ask(t){cf.innerHTML='';const o=backupRead(t);if(!o){toast('To nije kopija Učilice.');SFX.no();return;}let st=0;try{st=JSON.parse(o.data.stars||'0');}catch(e){}let nm='';try{nm=JSON.parse(o.kid||'null').n;}catch(e){}
+    const p=document.createElement('p');p.className='sub';p.textContent=`Kopija od ${D(o.date)}${nm?', '+nm:''}, zvjezdica: ${st}. Sadašnji napredak (${stars}) bit će zamijenjen.`;cf.appendChild(p);
+    cf.appendChild(button('btn','Da, vrati kopiju',()=>{if(backupRestore(o)){window.__restored=true;location.reload();}else toast('Vraćanje nije uspjelo. Napredak je ostao isti.');}));cf.appendChild(button('btn soft','Odustani',()=>{cf.innerHTML='';}));}
+  w.appendChild(c);}
+{const _x=parentExtras;parentExtras=function(){_x();backupCard();};}
 
 applyKid();KID?home():kidSetup(true);
 window.__app={enBroji,leonaKaze,micBlocked,pageSvg,PAGES,modEngleski,enGrid,enQuiz,modKalendar,danasScreen,mjeseciScreen,mjeseciQuiz,obuciQuiz,modPromet,semaforQuiz,prijeciQuiz,znakQuiz,vozilaGrid,vozilaQuiz,programer,modProgramer,modUsporedi,suprotnoQuiz,gdjeQuiz,duljeQuiz,tezeQuiz,velicina,rimeQuiz,zadnjiQuiz,porediQuiz,modZdravlje,tijelo2Quiz,tanjurQuiz,navikeQuiz,zubi,modZanimanja,zanGrid,alatQuiz,trebamQuiz,modOtpad,kanteScreen,otpadQuiz,modSvemir,sustav,planetiGrid,danNocQuiz,svemirQuiz,birthdayScreen,adventScreen,modSnimi,daysToBirthday,home,nestalo,modHrvatska,zastava,factGrid,hrKviz,zastavaQuiz,modLinije,lineTrace,dots,labirint,modBrojalice,brojalica,modVrt,modMedalje,kvizLR,modKviz,kvizRun,glasQuiz,slozi,slogQuiz,citajQuiz,redniQuiz,usporediQuiz,piktoQuiz,novacQuiz,plati,satQuiz,memory,nizQuiz,uljezQuiz,slagalica,sjenaQuiz,modSlikovnice,story,storyQuiz,daniScreen,daniQuiz,dobaQuiz,tijeloQuiz,vocQuiz,prometQuiz,liceQuiz,sitQuiz,doQuiz,modGlazba,startPath,parentCorner,restScreen,modBrojke,home,modSlova,slovaQuiz,traceScreen,colorPage,modBojanka,mijesaj,zbrojiQuiz,obliciGrid,zivGrid,brojCard,say};
