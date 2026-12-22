@@ -252,7 +252,7 @@ main{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:
 .seg button.on{background:var(--card);box-shadow:0 2px 0 rgba(0,0,0,.08)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9}
 .toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);text-align:center;font:600 22px var(--display);color:var(--ink);pointer-events:none;opacity:0;transition:opacity .3s;z-index:8}
-.toast span{background:var(--card);padding:10px 18px;border-radius:999px;box-shadow:0 4px 18px rgba(45,42,62,.15)}
+.toast span{display:inline-block;max-width:min(100%,560px);box-sizing:border-box;line-height:1.25;text-wrap:balance;background:var(--card);padding:12px 22px;border-radius:26px;box-shadow:0 4px 18px rgba(45,42,62,.15)}
 @media (prefers-reduced-motion:reduce){.opt.no{animation:none}*{transition:none!important}}
 
 /* ---- part 4 ---- */
@@ -471,8 +471,8 @@ function sayThen(t,fn,pause=1000){let done=false;const go=()=>{if(done)return;do
 /* Chrome on Android drops an utterance spoken right after cancel(): wait a moment after cancelling */
 let speakT=null,lastEnd=0;function speakU(u,interrupt){clearTimeout(speakT);try{u.addEventListener('end',()=>{lastEnd=Date.now();});u.addEventListener('error',()=>{lastEnd=Date.now();});}catch(e){}const busy=TTS.speaking||TTS.pending;
   if(interrupt&&busy){TTS.cancel();speakT=setTimeout(()=>{try{TTS.resume();TTS.speak(u);}catch(e){}},120);}else{try{TTS.resume();TTS.speak(u);}catch(e){}}}
-if(!TTS)setTimeout(()=>toast('Ovaj preglednik nema glas. Otvori aplikaciju u Chromeu, Safariju ili Edgeu.'),1500);
-let toastT;function toast(t){const e=$('#toast');e.firstChild.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,2400);}
+if(!TTS)setTimeout(()=>toast(/Android/.test(navigator.userAgent)?'Ovdje nema glasa. Otvori Učilicu u Chromeu (izbornik ⋮).':'Ovdje nema glasa. Otvori Učilicu u Chromeu, Safariju ili Edgeu.'),1500);
+let toastT;function toast(t){const e=$('#toast');e.firstChild.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>e.style.opacity=0,Math.max(2400,t.length*85));}
 function updVoice(){$('#bVoice').textContent=voiceOn?'🔊':'🔇';}
 $('#bVoice').onclick=()=>{voiceOn=!voiceOn;store('voice',voiceOn);updVoice();if(!voiceOn&&TTS)TTS.cancel();else say('Glas je uključen.');};updVoice();
 $('#bAgain').onclick=()=>say(lastPrompt||'Odaberi što ćemo učiti.');
