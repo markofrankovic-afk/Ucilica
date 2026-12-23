@@ -1,8 +1,12 @@
 #!/bin/bash
-# Provjera na emulatoru: aplikacija se otvori bez mreže, klikne se kroz nju i slika zaslon.
+# Provjera na emulatoru: igra se otvori bez mreže, klikne se kroz nju i slika zaslon.
 O=$PWD/izlaz; P=hr.mfdigital.ucilica
 adb shell svc wifi disable; adb shell svc data disable
 adb shell wm size 1340x800; adb shell wm density 213; sleep 3   # razlučivost Galaxy Taba A9
+adb root; sleep 5; adb wait-for-device
+adb shell settings put global hide_error_dialogs 1
+for x in com.google.android.apps.messaging com.google.android.googlequicksearchbox com.google.android.apps.wellbeing com.google.android.youtube com.google.android.gm; do adb shell pm disable-user --user 0 $x; done
+for i in $(seq 1 24); do L=$(adb shell cat /proc/loadavg | cut -d. -f1); echo "opterecenje $L"; [ "${L:-9}" -lt 3 ] && break; sleep 10; done
 adb logcat -c
 adb shell settings put secure immersive_mode_confirmations confirmed
 # 1) verzija koja se instalira na tablet
@@ -18,6 +22,7 @@ adb shell am start -W -n $P.razvoj/$P.MainActivity
 sleep 20
 pip install -q websocket-client
 timeout 420 python3 -u android/proba.py $O $P.razvoj 2>&1 | tee $O/proba.txt
+adb shell 'ls -la /data/anr; for f in /data/anr/*; do grep -q mfdigital $f && head -c 60000 $f; done' > $O/anr.txt
 timeout 30 adb logcat -d > $O/logcat.txt
 adb shell dumpsys package $P.proba | grep -A12 "permissions" > $O/dozvole.txt
 adb shell pm list packages | grep -i tts > $O/tts.txt

@@ -28,7 +28,7 @@ top=lambda:(sh('dumpsys activity activities | grep -m1 topResumedActivity') or '
 shot('ime');T('upis imena',ev("(()=>{const i=document.querySelector('.kidinp');i.scrollIntoView({block:'center'});const r=i.getBoundingClientRect();return Math.round((r.left+r.width/2)*devicePixelRatio)+' '+Math.round((r.top+r.height/2)*devicePixelRatio)})()"))
 time.sleep(1);xy=ev("(()=>{const r=document.querySelector('.kidinp').getBoundingClientRect();return Math.round((r.left+r.width/2)*devicePixelRatio)+' '+Math.round((r.top+r.height/2)*devicePixelRatio)})()");sh('input tap '+xy);time.sleep(3);shot('tipkovnica')
 T('polje vidljivo uz tipkovnicu',ev("(()=>{const r=document.querySelector('.kidinp').getBoundingClientRect();return [Math.round(r.bottom),innerHeight,r.bottom<=innerHeight].join()})()"))
-sh('input text Leona');time.sleep(1);back();T('Gotovo',klik('Gotovo'));time.sleep(2);shot('pocetna')
+sh('input text Leona');time.sleep(2);T('upisano',ev("document.querySelector('.kidinp').value"));back();T('Gotovo',klik('Gotovo'));time.sleep(2);shot('pocetna')
 T('Snimi glas',ev("[...document.querySelectorAll('.tile')].some(t=>t.textContent.includes('Snimi'))"))
 T('Škola',klik('Škola'));time.sleep(2);shot('skola');back();T('natrag na',ev("document.getElementById('title').textContent"))
 T('Dinosauri',klik('Dinosauri'));time.sleep(2);shot('dinosauri');back()
