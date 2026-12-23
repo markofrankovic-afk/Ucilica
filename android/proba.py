@@ -30,10 +30,15 @@ time.sleep(1);xy=ev("(()=>{const r=document.querySelector('.kidinp').getBounding
 T('polje vidljivo uz tipkovnicu',ev("(()=>{const r=document.querySelector('.kidinp').getBoundingClientRect();return [Math.round(r.bottom),innerHeight,r.bottom<=innerHeight].join()})()"))
 sh('input text Leona');time.sleep(2);T('upisano',ev("document.querySelector('.kidinp').value"));back();T('Gotovo',klik('Gotovo'));time.sleep(2);shot('pocetna')
 T('Snimi glas',ev("[...document.querySelectorAll('.tile')].some(t=>t.textContent.includes('Snimi'))"))
+for _ in range(4):ev("speechSynthesis.speak(new SpeechSynthesisUtterance('bok'))");time.sleep(1)
+while 'razvoj/' not in sh('dumpsys window | grep mCurrentFocus') or sh('uiautomator dump /sdcard/u.xml >/dev/null; grep -c Hrvatski /sdcard/u.xml')!='0':
+    shot('poruka-glas');sh('input keyevent BACK');time.sleep(2)
+    if N[0]>14:break
 T('Škola',klik('Škola'));time.sleep(2);shot('skola');back();T('natrag na',ev("document.getElementById('title').textContent"))
 T('Dinosauri',klik('Dinosauri'));time.sleep(2);shot('dinosauri');back()
 ev("window.__app.parentCorner?__app.parentCorner():0");T('roditelji',ev("document.getElementById('title').textContent"))
-if 'roditelj' not in str(ev("document.getElementById('title').textContent")):T('vrata',ev("(()=>{const b=[...document.querySelectorAll('.parentBtn')].pop();b.scrollIntoView();b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return 1})()"));time.sleep(2.6);T('račun',ev("(()=>{const m=document.body.innerText.match(/(\\d+) × (\\d+)/);if(!m)return'nema';const b=[...document.querySelectorAll('button')].find(b=>b.textContent==String(m[1]*m[2]));b.click();return m[0]})()"));time.sleep(1.5)
+if 0:T('vrata',ev("(()=>{const b=[...document.querySelectorAll('.parentBtn')].pop();b.scrollIntoView();b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return 1})()"));time.sleep(2.6);T('račun',ev("(()=>{const m=document.body.innerText.match(/(\\d+) × (\\d+)/);if(!m)return'nema';const b=[...document.querySelectorAll('button')].find(b=>b.textContent==String(m[1]*m[2]));b.click();return m[0]})()"));time.sleep(1.5)
+T('račun',ev("(()=>{const m=document.body.innerText.match(/(\\d+) × (\\d+)/);if(!m)return'nema';const b=[...document.querySelectorAll('button')].find(b=>b.textContent==String(m[1]*m[2]));b.click();return m[0]})()"));time.sleep(1.5)
 shot('roditelji');T('Privatnost',klik('Privatnost'));time.sleep(1);shot('privatnost');back();T('natrag na',ev("document.getElementById('title').textContent"))
 T('Spremi kopiju',klik('Spremi kopiju'));time.sleep(4);shot('spremanje');T('prozor',top())
 def spremi():
