@@ -33,8 +33,19 @@ T('Snimi glas',ev("[...document.querySelectorAll('.tile')].some(t=>t.textContent
 for _ in range(4):ev("speechSynthesis.speak(new SpeechSynthesisUtterance('bok'))");time.sleep(1)
 while 'razvoj/' not in sh('dumpsys window | grep mCurrentFocus') or sh('uiautomator dump /sdcard/u.xml >/dev/null; grep -c Hrvatski /sdcard/u.xml')!='0':
     shot('poruka-glas');sh('input keyevent BACK');time.sleep(2)
-    if N[0]>14:break
+    if N[0]>9:break
 T('Škola',klik('Škola'));time.sleep(2);shot('skola');back();T('natrag na',ev("document.getElementById('title').textContent"))
+T('verzija',ev("document.querySelector('.ver').textContent"))
+def vis():return ev("[document.documentElement.scrollWidth<=innerWidth,Math.round([...document.querySelectorAll('.mm-c')].pop().getBoundingClientRect().bottom)<=innerHeight].join()")
+T('Memori',klik('Memori'));time.sleep(2);shot('memori');T('12 parova',klik('12'));T('životinje',klik('Životinje'));time.sleep(2.5);T('kartice stanu',vis());xy=ev("(()=>{const r=document.querySelector('.mm-c').getBoundingClientRect();return Math.round((r.left+r.width/2)*devicePixelRatio)+' '+Math.round((r.top+r.height/2)*devicePixelRatio)})()");sh('input tap '+xy);time.sleep(1.5);T('okrenuta dodirom',ev("document.querySelector('.mm-c').classList.contains('up')"));shot('kartice')
+T('cijela partija',ev("(async()=>{const c=[...document.querySelectorAll('.mm-c')],s=ms=>new Promise(r=>setTimeout(r,ms));const k=c.map(x=>x.querySelector('.mm-f').innerHTML);for(let g=0;g<60&&document.querySelector('.mm-g');g++){const a=c.findIndex(x=>!x.classList.contains('par'));if(a<0){await s(500);continue}const o=c.findIndex(x=>x.classList.contains('up')&&!x.classList.contains('par'));const i=o<0?a:o;const j=k.findIndex((x,q)=>q!==i&&x===k[i]);if(o<0)c[i].click();c[j].click();await s(700)}return (document.querySelector('.card')||{innerText:'NEDOVRŠENO'}).innerText.replace(/\\n+/g,' | ')})()"))
+shot('memori-kraj');back();back();T('natrag na',ev("document.getElementById('title').textContent"))
+T('Boje',klik('Boje'));T('Miješanje',klik('Miješanje boja'));time.sleep(1);T('Slikaj',klik('Slikaj i miješaj'));time.sleep(1.5)
+def potez(y):
+    b=json.loads(ev("(()=>{const r=document.querySelector('.sl-box').getBoundingClientRect();return JSON.stringify([r.left,r.top,r.width,r.height].map(v=>v*devicePixelRatio))})()"));sh('input swipe %d %d %d %d 900'%(b[0]+b[2]*.15,b[1]+b[3]*y,b[0]+b[2]*.85,b[1]+b[3]*y));time.sleep(1.2)
+step('potez žutom',lambda:potez(.4));T('plava',ev("document.querySelector('.pot[data-n=plava]').click()"));step('potez plavom',lambda:potez(.45));T('zbirka nakon slikanja',ev("localStorage.getItem('leona-uci-zbirka')"));T('dno slikanja',ev("[Math.round(document.querySelector('.wrap').getBoundingClientRect().bottom),innerHeight].join()"));shot('slikaj');back()
+for n in ('Slastičarnica boja','Pogodi nijansu','Krug boja','Moja zbirka boja'):T(n,klik(n));time.sleep(1.2);shot('boje');back(1)
+back();back();T('natrag na',ev("document.getElementById('title').textContent"))
 T('Dinosauri',klik('Dinosauri'));time.sleep(2);shot('dinosauri');back()
 ev("window.__app.parentCorner?__app.parentCorner():0");T('roditelji',ev("document.getElementById('title').textContent"))
 if 0:T('vrata',ev("(()=>{const b=[...document.querySelectorAll('.parentBtn')].pop();b.scrollIntoView();b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return 1})()"));time.sleep(2.6);T('račun',ev("(()=>{const m=document.body.innerText.match(/(\\d+) × (\\d+)/);if(!m)return'nema';const b=[...document.querySelectorAll('button')].find(b=>b.textContent==String(m[1]*m[2]));b.click();return m[0]})()"));time.sleep(1.5)

@@ -22,8 +22,8 @@ van("  {n:'Snimi glas',","go:()=>modSnimi()},\n")
 van(",['Snimi glas','🎤'","]]") if "['Snimi glas','🎤',['Snimi glas'],[1,5,15]]" not in s else zam("['Snimi glas','🎤',['Snimi glas'],[1,5,15]],",'')
 van("const RECW=[[","say('Snimi svoj glas! Dodirni mikrofon i reci: '+wd[0],{prompt:true});}\n","function micBlocked(){return'';}\nfunction modSnimi(){home();}\n")
 # bez unaprijed upisanog rođendana
-s,n=re.subn(r'const BDAY=\{[^}]*\};','const BDAY={m:0,d:1,y:new Date().getFullYear()-5};',s);assert n==1
-zam('`🎂 Rođendan (${BDAY.d}.${BDAY.m+1}.)`',"'🎂 Rođendan'")
+assert 'y:2021' not in s
+zam("/*PROBA*/''","' · Android'")
 # sigurnosna kopija
 zam("const txt=JSON.stringify(backupMake());\n","const txt=JSON.stringify(backupMake());if(window.Android){window.__spremljeno=ok=>{if(ok)done();};Android.saveFile(name(),txt);return;}\n")
 # politika privatnosti

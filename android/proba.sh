@@ -21,7 +21,7 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -W -n $P.razvoj/$P.MainActivity
 sleep 20
 pip install -q websocket-client
-timeout 420 python3 -u android/proba.py $O $P.razvoj 2>&1 | tee $O/proba.txt
+timeout 640 python3 -u android/proba.py $O $P.razvoj 2>&1 | tee $O/proba.txt
 adb shell 'ls -la /data/anr; for f in /data/anr/*; do grep -q mfdigital $f && head -c 60000 $f; done' > $O/anr.txt
 timeout 30 adb logcat -d > $O/logcat.txt
 adb shell dumpsys package $P.proba | grep -A12 "permissions" > $O/dozvole.txt
