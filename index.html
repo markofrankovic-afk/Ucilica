@@ -380,6 +380,43 @@ main{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:
 .plv{font:600 16px var(--display);color:var(--muted)}
 .pricatx{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center}.pw{border:none;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:6px 8px;min-height:48px;border-radius:14px;cursor:pointer}.pw.on{background:#fff3bf}
 .bkc{align-items:stretch;text-align:left}.bkta{width:100%;min-height:90px;font:14px monospace;border-radius:12px;border:2px solid var(--line);padding:8px}
+
+/* ---- memori i nove igre s bojama ---- */
+:root{--c-memori:#7048e8}
+.ver{margin:2px 0 6px;font:800 15px var(--body);color:var(--muted);text-align:center}
+.mm-set{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;width:100%}
+.mm-set .seg{padding:4px}.mm-set .seg button{padding:6px 11px;font-size:18px;min-height:46px}
+.mm-set .btn{min-height:54px;font-size:19px;padding:8px 16px}.mm-set .btn.on{box-shadow:0 0 0 4px var(--c-memori) inset,0 5px 0 var(--line)}
+.mm-top{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font:600 20px var(--display)}
+.mm-top span{background:var(--card);border-radius:16px;padding:7px 14px;box-shadow:0 0 0 3px var(--line) inset;white-space:nowrap;transition:background .25s}
+.mm-top span.on{background:var(--c-memori);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.mm-g{display:grid;gap:8px;justify-content:center;--cw:80px}
+.mm-c{border:none;background:none;padding:0;width:var(--cw);height:calc(var(--cw)*1.25);perspective:700px;cursor:pointer;border-radius:16px;animation:mmin .35s backwards}
+.mm-c:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+@keyframes mmin{from{opacity:0;transform:translateY(18px) scale(.8)}}
+.mm-i{display:block;position:relative;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.mm-c.up .mm-i{transform:rotateY(180deg)}
+.mm-b,.mm-f{position:absolute;inset:0;border-radius:calc(var(--cw)*.17);display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.mm-b{font-size:calc(var(--cw)*.44);box-shadow:0 0 0 4px rgba(255,255,255,.65) inset,0 4px 0 rgba(0,0,0,.18)}
+.mm-f{background:var(--card);transform:rotateY(180deg);box-shadow:0 0 0 3px var(--line) inset,0 4px 0 var(--line);line-height:1.05}
+.mm-c.par .mm-f{box-shadow:0 0 0 4px var(--ok) inset,0 4px 0 var(--line)}.mm-c.par .mm-i{animation:mmpar .5s}
+@keyframes mmpar{40%{transform:rotateY(180deg) scale(1.12)}}
+.mm-f .e{font-size:calc(var(--cw)*.56)}.mm-f .l{font:700 calc(var(--cw)*.62)/1 var(--display);color:var(--c-memori)}
+.mm-f .w{font:700 calc(var(--cw)*var(--k,.24))/1.1 var(--display);text-align:center;padding:0 4%}
+.mm-f .g{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2%;padding:5%;font-size:calc(var(--cw)*var(--k,.3));line-height:1.12}
+.mm-f .dsvg{width:94%;height:auto}
+.mm-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;width:100%;max-width:640px}
+.mm-p button{border:none;background:var(--card);border-radius:22px;padding:12px;box-shadow:0 0 0 3px var(--line) inset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font:600 18px var(--display)}
+.mm-p button.on{box-shadow:0 0 0 5px var(--c-memori) inset}.mm-p .mm-b{position:static;--cw:72px;width:72px;height:90px}.mm-p .no .mm-b{filter:grayscale(.75);opacity:.6}
+.sl-box{border-radius:22px;overflow:hidden;box-shadow:0 0 0 4px var(--line),0 8px 0 var(--line);background:#fffdf7;touch-action:none;line-height:0}.sl-box canvas{width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pots.sm .pot{width:clamp(38px,10vw,56px);height:clamp(38px,10vw,56px)}.pots.sm{gap:7px;max-width:none}
+.sc-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}.sc-k{font-size:92px;line-height:1.1;transition:transform .3s}.sc-k.hop{animation:schop .6s 2}@keyframes schop{50%{transform:translateY(-18px)}}
+.sc-ob{position:relative;background:var(--card);border-radius:24px;box-shadow:0 0 0 3px var(--line) inset;padding:8px 18px;display:flex;align-items:center;gap:10px;font:700 24px var(--display)}.sc-ob svg{width:64px;height:92px}
+.pg-row{display:flex;gap:22px;align-items:center;justify-content:center;font:600 18px var(--display);text-align:center}.pg-row .bowl{width:126px;height:126px;margin:4px auto 0}
+.pg-m{width:min(420px,90vw);height:22px;border-radius:99px;background:var(--line);overflow:hidden}.pg-m i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#74c0fc,#ffd43b,#ff6b6b);transition:width .4s}
+.kr-svg{width:min(360px,84vw,48vh);height:auto}.kr-svg path{stroke:#fff;stroke-width:4;transition:fill .5s;cursor:pointer}.kr-svg .nx{animation:krn 1s infinite}@keyframes krn{50%{fill:#ffe8a3}}.kr-svg.done{animation:krs 1.6s ease-in-out}@keyframes krs{to{transform:rotate(360deg)}}
+.zb{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;width:100%;max-width:760px}.zb button{border:none;background:var(--card);border-radius:20px;box-shadow:0 0 0 3px var(--line) inset;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:600 15px/1.1 var(--display);min-height:112px}.zb .mxb.q{width:58px;height:58px;font-size:28px;color:#8d88a3}
+@media (prefers-reduced-motion:reduce){.mm-c,.mm-c.par .mm-i,.sc-k.hop,.kr-svg .nx,.kr-svg.done{animation:none}}
 </style>
 </head>
 <body>
@@ -721,14 +758,14 @@ function mijesaj(){const w=screen('Miješaj boje',modMijesanje,CC);let sel=[];
   const pr=el('div','prompt','Odaberi dvije ili tri boje');w.appendChild(pr);const pots=el('div','pots many');const bowl=el('div','bowl');const res=el('div','word','');res.style.textAlign='center';const go=button('btn','🥄 Promiješaj',mix,'Promiješaj');go.disabled=true;
   BASE8.forEach(nm=>{const b=potBtn(nm,()=>{SFX.pop();if(sel.includes(nm)){sel=sel.filter(x=>x!==nm);b.classList.remove('sel');}else{if(sel.length===3){const o=sel.shift();pots.querySelector(`[data-n="${o}"]`).classList.remove('sel');}sel.push(nm);b.classList.add('sel');say(nm);}
     go.disabled=sel.length<2;bowl.style.background=sel.length?`conic-gradient(${sel.map((s,i)=>`${PIG[s].h} ${i/sel.length*360}deg ${(i+1)/sel.length*360}deg`).join(',')})`:'#fff';bowl.classList.remove('swirl');res.textContent='';});pots.appendChild(b);});
-  function mix(){if(sel.length<2)return;const r=mixName(sel);const h=mixHex(sel);bowl.classList.add('swirl');SFX.tap();
+  function mix(){if(sel.length<2)return;const r=mixName(sel);const h=mixHex(sel);otkrij(r);bowl.classList.add('swirl');SFX.tap();
     setTimeout(()=>{bowl.classList.remove('swirl');bowl.style.background=h;res.textContent=`${sel.join(' + ')} = ${r}`;SFX.ok();confetti(30);
       const names=sel.map((s,i)=>i===0?cap(s):s);say(`${names.slice(0,-1).join(', ')} i ${names[names.length-1]} daju ${accC(r)}!`);},900);}
   w.appendChild(pots);w.appendChild(bowl);w.appendChild(go);w.appendChild(res);say('Odaberi dvije ili tri boje, pa ih promiješaj žlicom.',{prompt:true});}
 function kapi(){const w=screen('Kap po kap',modMijesanje,CC);const d={};let total=0,lastName='',tm=null;
   w.appendChild(el('div','prompt','Dodaj kapi boje i gledaj kako se boja mijenja'));const pots=el('div','pots many');const bowl=el('div','bowl drops');const cnt=el('div','dropcnt');const res=el('div','word','');
   const upd=()=>{cnt.innerHTML=BASE8.filter(n=>d[n]).map(n=>`<span><i style="background:${PIG[n].h}"></i>× ${d[n]}</span>`).join('');const h=mixRGB(d);bowl.style.background=h||'#fff';
-    if(!h){res.textContent='';return;}const nm=colorName(h);res.textContent=nm;clearTimeout(tm);if(nm!==lastName){tm=setTimeout(()=>{lastName=nm;say(`Sada je ${nm}.`);},700);}};
+    if(!h){res.textContent='';return;}const nm=kapName(d,h);res.textContent=nm;clearTimeout(tm);if(nm!==lastName){tm=setTimeout(()=>{lastName=nm;say(`Sada je ${nm}.`);otkrij(nm);},700);}};
   BASE8.forEach(nm=>pots.appendChild(potBtn(nm,()=>{if(total>=15){SFX.no();say('Zdjela je puna! Prolij je pa kreni ispočetka.');return;}d[nm]=(d[nm]||0)+1;total++;SFX.pop();
     const k=el('span','drop');k.style.background=PIG[nm].h;bowl.appendChild(k);setTimeout(()=>k.remove(),600);upd();})));
   const r=el('div','row');r.appendChild(button('btn soft','🫗 Prolij',()=>{Object.keys(d).forEach(k=>delete d[k]);total=0;lastName='';SFX.tap();upd();say('Zdjela je prazna.');},'Prolij'));
@@ -793,7 +830,7 @@ function recept(){let round=0,miss=0;const N=5;const pool=shuffle(RECEPTI.filter
       const k=el('span','drop');k.style.background=PIG[c].h;bowl.appendChild(k);setTimeout(()=>k.remove(),600);upd();
       if(!rec[c]||d[c]>rec[c]){miss++;busy=true;SFX.no();say(rec[c]?`Previše ${colGen(c)}! Treba ${KAPW[rec[c]]}. Prolijemo i probamo opet.`:`U receptu nema ${colGen(c)}. Prolijemo i probamo opet.`);
         setTimeout(()=>{reset();busy=false;},1800);return;}
-      if(Object.entries(rec).every(([x,n])=>d[x]===n)){busy=true;SFX.ok();confetti(40);say(`Bravo! Dobila si ${accC(nm)}.`);round++;setTimeout(next,1800);}})));
+      if(Object.entries(rec).every(([x,n])=>d[x]===n)){busy=true;SFX.ok();confetti(40);say(`Bravo! Dobila si ${accC(nm)}.`);otkrij(nm);round++;setTimeout(next,1800);}})));
     const r=el('div','row');r.appendChild(button('btn soft','🔊 Recept',()=>say(txt),'Ponovi recept'));r.appendChild(button('btn soft','🫗 Prolij',()=>{if(!busy){reset();SFX.tap();}},'Prolij'));
     w.appendChild(pots);w.appendChild(bowl);w.appendChild(cnt);w.appendChild(r);say(txt,{prompt:true});}
   next();}
@@ -803,7 +840,7 @@ let MYCOL=load('myCols',[]);
 const curHex=()=>curCol<PAL.length?PAL[curCol]:(MYCOL[curCol-PAL.length]||PAL[0]);
 function mixPopup(onDone){const ov=el('div','mxpop');const c=el('div','mxcard');ov.appendChild(c);document.body.appendChild(ov);const d={};let total=0;
   c.appendChild(el('div','prompt','Pomiješaj svoju boju'));const pots=el('div','pots many');const bowl=el('div','bowl drops');const res=el('div','word','');res.style.textAlign='center';
-  const upd=()=>{const h=mixRGB(d);bowl.style.background=h||'#fff';res.textContent=h?colorName(h):'';ok.disabled=!h;};
+  const upd=()=>{const h=mixRGB(d);bowl.style.background=h||'#fff';res.textContent=h?kapName(d,h):'';ok.disabled=!h;};
   BASE8.forEach(nm=>pots.appendChild(potBtn(nm,()=>{if(total>=15){SFX.no();say('Zdjela je puna!');return;}d[nm]=(d[nm]||0)+1;total++;SFX.pop();
     const k=el('span','drop');k.style.background=PIG[nm].h;bowl.appendChild(k);setTimeout(()=>k.remove(),600);upd();})));
   const r=el('div','row');const close=()=>ov.remove();
@@ -1382,7 +1419,7 @@ function satQuiz(){quiz({title:'Koliko je sati?',stat:'Sat',back:modNovac,color:
 
 /* ================= LOGIKA ================= */
 const CL='var(--c-logika)';
-function modLogika(){menu('Logika',CL,'Razmisli i riješi!',[{n:'Što je nestalo?',ic:'👀',go:()=>nestalo(0,0)},{n:'Pamćenje',ic:'🃏',go:memory},{n:'Nastavi niz',ic:'🔴🔵',go:nizQuiz},{n:'Što ne pripada?',ic:'🤔',go:uljezQuiz},{n:'Slagalica',ic:'🧩',go:()=>slagalica(0)},{n:'Pronađi sjenu',ic:'👤',go:sjenaQuiz},{n:'Poredaj priču',ic:'1️⃣2️⃣3️⃣',go:()=>porediQuiz(0)}]);}
+function modLogika(){menu('Logika',CL,'Razmisli i riješi!',[{n:'Što je nestalo?',ic:'👀',go:()=>nestalo(0,0)},{n:'Memori',ic:'🃏',go:()=>modMemori()},{n:'Nastavi niz',ic:'🔴🔵',go:nizQuiz},{n:'Što ne pripada?',ic:'🤔',go:uljezQuiz},{n:'Slagalica',ic:'🧩',go:()=>slagalica(0)},{n:'Pronađi sjenu',ic:'👤',go:sjenaQuiz},{n:'Poredaj priču',ic:'1️⃣2️⃣3️⃣',go:()=>porediQuiz(0)}]);}
 function memory(){const pairs=LVL?8:6;const set=shuffle(['🦄','🐶','🐱','🍎','⭐','🌸','🚗','🎈','🐟','🍓','🦋','🌈']).slice(0,pairs);const cards=shuffle(set.concat(set));
   const w=screen('Pamćenje',modLogika,CL);w.appendChild(el('div','prompt','Pronađi parove'));const g=el('div','memgrid');g.style.gridTemplateColumns=`repeat(${LVL?4:4},1fr)`;g.style.maxWidth=LVL?'520px':'520px';
   let open=[],found=0,moves=0,lock=false;
@@ -1613,7 +1650,7 @@ function parentCorner(){const w=screen('Za roditelje',home,'var(--ink)');const s
    c.appendChild(el('div','lbl','Glas'));c.appendChild(el('p','sub',info));c.appendChild(button('btn soft','🔊 Probaj glas',()=>{voiceOn=true;store('voice',true);updVoice();say('Bok Leona! Ovo je probni glas. Jedan, dva, tri.');}));}
   c.appendChild(el('div','lbl','Razina (Automatski: svaka igra sama postaje teža ili lakša prema uspjehu)'));c.appendChild(lvlSeg(false));
   c.appendChild(el('div','lbl','Dnevno vrijeme (poslije toga dolazi poruka za odmor)'));const lm=el('div','seg');const cur=load('limit',0);[[0,'Bez'],[15,'15 min'],[30,'30 min'],[45,'45 min']].forEach(([v,n])=>{const b=button(v===cur?'on':'',n,()=>{store('limit',v);[...lm.children].forEach(x=>x.classList.toggle('on',x===b));});lm.appendChild(b);});c.appendChild(lm);
-  c.appendChild(el('div','lbl','Pregled iznenađenja'));{const pr=el('div','row');pr.appendChild(button('btn soft',`🎂 Rođendan (${BDAY.d}.${BDAY.m+1}.)`,birthdayScreen));pr.appendChild(button('btn soft','🎄 Advent (pregled)',()=>adventScreen(true)));c.appendChild(pr);}
+  c.appendChild(el('div','lbl','Pregled iznenađenja'));{const pr=el('div','row');pr.appendChild(button('btn soft','🎂 Rođendan',birthdayScreen));pr.appendChild(button('btn soft','🎄 Advent (pregled)',()=>adventScreen(true)));c.appendChild(pr);}
   const rz=button('btn soft','Obriši statistiku',()=>{if(rz.dataset.ok){store('stats',{});parentCorner();}else{rz.dataset.ok=1;rz.textContent='Sigurno? Dodirni još jednom';}});c.appendChild(rz);
   if(SHOW_DONATE){const d=el('div','card donate');d.appendChild(el('div','word','☕ Častite autora kavom'));
     d.appendChild(el('p','sub','Učilica je besplatna i ostat će besplatna, bez reklama i bez skrivenih plaćanja. Ako vam se sviđa i želite podržati daljnji razvoj, autoru možete poslati donaciju preko KEKS Paya. Hvala!'));
@@ -2063,8 +2100,8 @@ function leonaKaze(i){const order=leonaKaze.o&&i?leonaKaze.o:(leonaKaze.o=shuffl
 const CKA='var(--c-kalendar)';
 const MONTHS=['siječanj','veljača','ožujak','travanj','svibanj','lipanj','srpanj','kolovoz','rujan','listopad','studeni','prosinac'];
 const MONTHG=['siječnja','veljače','ožujka','travnja','svibnja','lipnja','srpnja','kolovoza','rujna','listopada','studenoga','prosinca'];
-const MONTHE=['⛄','❤️','🌱','🐣','🌷','🍓','🏖️','🍉','🎒','🍂','🎂','🎄'];
-const MONTHI=['Pada snijeg, nova je godina.','Mjesec ljubavi i maškara.','Dolazi proljeće.','Uskrs i pisanice.','Sve cvjeta.','Jagode i kraj vrtića.','Ljeto i more!','Lubenice i sunce.','Počinje škola.','Lišće pada.','Leonin rođendan!','Božić i snijeg.'];
+const MONTHE=['⛄','❤️','🌱','🐣','🌷','🍓','🏖️','🍉','🎒','🍂','🌧️','🎄'];
+const MONTHI=['Pada snijeg, nova je godina.','Mjesec ljubavi i maškara.','Dolazi proljeće.','Uskrs i pisanice.','Sve cvjeta.','Jagode i kraj vrtića.','Ljeto i more!','Lubenice i sunce.','Počinje škola.','Lišće pada.','Kiša, magla i topli čaj.','Božić i snijeg.'];
 const ORDD=['prvi','drugi','treći','četvrti','peti','šesti','sedmi','osmi','deveti','deseti','jedanaesti','dvanaesti','trinaesti','četrnaesti','petnaesti','šesnaesti','sedamnaesti','osamnaesti','devetnaesti','dvadeseti','dvadeset prvi','dvadeset drugi','dvadeset treći','dvadeset četvrti','dvadeset peti','dvadeset šesti','dvadeset sedmi','dvadeset osmi','dvadeset deveti','trideseti','trideset prvi'];
 const seasonOf=d=>{const m=d.getMonth(),x=d.getDate();if((m===2&&x>=21)||m===3||m===4||(m===5&&x<21))return 0;if((m===5&&x>=21)||m===6||m===7||(m===8&&x<23))return 1;if((m===8&&x>=23)||m===9||m===10||(m===11&&x<21))return 2;return 3;};
 function modKalendar(){menu('Kalendar',CKA,'Dani, mjeseci i vrijeme!',[{n:'Koji je danas dan?',ic:'📆',go:danasScreen},{n:'Dani u tjednu',ic:'📅',go:daniScreen},{n:'Mjeseci',ic:'🗓️',go:mjeseciScreen},
@@ -2081,7 +2118,7 @@ function mjeseciScreen(){const w=screen('Mjeseci',modKalendar,CKA);const g=el('d
   w.appendChild(g);const r=el('div','row');r.appendChild(button('btn','🔊 Svi mjeseci',()=>say(MONTHS.join(', ')+'.',{rate:.85})));r.appendChild(button('btn soft','Igraj',mjeseciQuiz));w.appendChild(r);
   say('Godina ima dvanaest mjeseci. Dodirni mjesec.',{prompt:true});}
 function mjeseciQuiz(){quiz({title:'Mjeseci',stat:'Kalendar',back:mjeseciScreen,color:CKA,make:r=>{
-  const kinds=[()=>{const i=rnd(12);const t=(i+1)%12;return{q:`Koji mjesec dolazi poslije: ${MONTHS[i]}?`,t};},()=>({q:'U kojem mjesecu je tvoj rođendan?',t:10}),()=>({q:'U kojem mjesecu je Božić?',t:11}),
+  const kinds=[()=>{const i=rnd(12);const t=(i+1)%12;return{q:`Koji mjesec dolazi poslije: ${MONTHS[i]}?`,t};},...(KID&&KID.bd?[()=>({q:'U kojem mjesecu je tvoj rođendan?',t:KID.bd.m})]:[]),()=>({q:'U kojem mjesecu je Božić?',t:11}),
     ()=>({q:'U kojem mjesecu počinje škola?',t:8}),()=>({q:'Koji je prvi mjesec u godini?',t:0}),()=>({q:'U kojem mjesecu idemo na more?',t:6})];
   const k=(r%2===0?kinds[0]:pick(kinds))();const op=options([...Array(12).keys()],k.t,3,v=>v);
   return{text:k.q,speak:k.q,answer:k.t,cols:3,after:`To je ${MONTHS[k.t]}.`,options:op.map(i=>({v:i,cls:'txt',html:`<span class="em">${MONTHE[i]}</span><span class="lb">${MONTHS[i]}</span>`,label:MONTHS[i],say:`To je ${MONTHS[i]}`}))};}});}
@@ -2335,8 +2372,8 @@ function svemirQuiz(){const o=shuffle(SPACEQ);let i=0;quiz({title:'Svemirski kvi
   return{text:q[0],speak:q[0],answer:q[2],cols:3,after:cap(q[2])+'!',options:op.map(x=>({v:x[1],cls:'txt',html:`<span class="em">${x[0]}</span><span class="lb">${x[1]}</span>`,label:x[1],say:''}))};}});}
 
 /* ================= ROĐENDAN ================= */
-const BDAY={m:10,d:26,y:2021};
-function daysToBirthday(){if(KID&&KID.bd)Object.assign(BDAY,KID.bd);else if(KID)return -1;const t=new Date();t.setHours(0,0,0,0);let b=new Date(t.getFullYear(),BDAY.m,BDAY.d);if(b<t)b=new Date(t.getFullYear()+1,BDAY.m,BDAY.d);return Math.round((b-t)/864e5);}
+const BDAY={m:0,d:1,y:new Date().getFullYear()-5};
+function daysToBirthday(){if(!(KID&&KID.bd))return -1;Object.assign(BDAY,KID.bd);const t=new Date();t.setHours(0,0,0,0);let b=new Date(t.getFullYear(),BDAY.m,BDAY.d);if(b<t)b=new Date(t.getFullYear()+1,BDAY.m,BDAY.d);return Math.round((b-t)/864e5);}
 const isBirthday=()=>daysToBirthday()===0;
 const HB=[[392,.3],[392,.15],[440,.45],[392,.45],[523,.45],[494,.9],[392,.3],[392,.15],[440,.45],[392,.45],[587,.45],[523,.9],[392,.3],[392,.15],[784,.45],[659,.45],[523,.45],[494,.45],[440,.9],[698,.3],[698,.15],[659,.45],[523,.45],[587,.45],[523,1]];
 function melody(seq){withAudio(()=>{let t=0;for(const [f,d] of seq){tone(f,f,d*.95,'triangle',.09,t);tone(f*2,f*2,d*.6,'sine',.025,t);t+=d+.04;}});}
@@ -3209,6 +3246,183 @@ function backupCard(){const w=view.querySelector('.wrap');if(!w)return;const c=e
     cf.appendChild(button('btn','Da, vrati kopiju',()=>{if(backupRestore(o)){window.__restored=true;location.reload();}else toast('Vraćanje nije uspjelo. Napredak je ostao isti.');}));cf.appendChild(button('btn soft','Odustani',()=>{cf.innerHTML='';}));}
   w.appendChild(c);}
 {const _x=parentExtras;parentExtras=function(){_x();backupCard();};}
+
+/* ================= VERZIJA ================= */
+const VERZIJA='1.1',VDATUM='24. 12. 2026.',VPROBA=/*PROBA*/'';
+const verLine=()=>{const p=el('p','ver',`Učilica ${VERZIJA}${VPROBA} · ${VDATUM}`);return p;};
+{const _h=home;home=function(){_h();const w=view.querySelector('.wrap');if(w)w.appendChild(verLine());};}
+{const _x=parentExtras;parentExtras=function(){_x();const w=view.querySelector('.wrap');if(w)w.appendChild(verLine());};}
+
+/* ================= MEMORI ================= */
+const CMM='var(--c-memori)';
+MASC_RX.push(...[['otkrila','otkrio'],['Otkrila','Otkrio'],['pogodila','pogodio'],['Pogodila','Pogodio'],['poslužila','poslužio'],['Poslužila','Poslužio'],['dovršila','dovršio']].map(([f,m])=>[new RegExp('(^|[^\\wčćšžđČĆŠŽĐ])'+f+'(?![\\wčćšžđ])','g'),m]));
+const mE=e=>`<span class="e">${e}</span>`,mL=t=>`<span class="l">${t}</span>`,mW=t=>`<span class="w" style="--k:${Math.min(.3,1.45/Math.max(...String(t).split(' ').map(x=>x.length))).toFixed(3)}">${t}</span>`;
+const mG=(e,n)=>`<span class="g" style="--k:${n<2?.5:n<3?.4:n<5?.34:n<7?.27:n<10?.23:.19}">${`<span>${e}</span>`.repeat(n)}</span>`;
+const mIst=l=>l.map(([e,n])=>({a:{h:mE(e),s:n},b:{h:mE(e),s:n},p:n}));
+const MTEME=[
+ {id:'ziv',n:'Životinje',ic:'🐶',f:()=>mIst(ANIMALS.map(a=>[a.e,a.n]))},
+ {id:'hrana',n:'Voće i povrće',ic:'🍓',f:()=>mIst([['🍎','jabuka'],['🍌','banana'],['🍓','jagoda'],['🍇','grožđe'],['🍉','lubenica'],['🍐','kruška'],['🍋','limun'],['🍒','trešnje'],['🍑','breskva'],['🥕','mrkva'],['🥦','brokula'],['🌽','kukuruz'],['🍅','rajčica'],['🥔','krumpir'],['🥒','krastavac'],['🍆','patlidžan']])},
+ {id:'vozila',n:'Vozila',ic:'🚗',f:()=>mIst([['🚗','auto'],['🚌','autobus'],['🚂','vlak'],['✈️','avion'],['🚲','bicikl'],['🚜','traktor'],['⛵','jedrilica'],['🚁','helikopter'],['🚒','vatrogasni kamion'],['🚑','hitna pomoć'],['🚀','raketa'],['🛵','motor'],['🚢','brod'],['🚓','policijski auto']])},
+ {id:'dino',n:'Dinosauri',ic:'🦕',f:()=>DINOS.map(d=>({a:{h:dinoSVG(d),s:dinoName(d)},b:{h:dinoSVG(d),s:dinoName(d)},p:dinoName(d)}))},
+ {id:'slova',n:'Veliko i malo slovo',ic:'Aa',up:'Pronađi veliko i malo slovo.',f:n=>{let l=LETTERS.filter(x=>n>8||x[0].length===1);const bez=pick(['I','L']);l=l.filter(x=>x[0]!==bez);
+   return l.map(x=>({a:{h:mL(x[0]),s:'veliko '+x[1]},b:{h:mL(x[0].toLowerCase()),s:'malo '+x[1]},p:`veliko i malo ${x[1]}`}));}},
+ {id:'rijec',n:'Slovo i sličica',ic:'M🐭',up:'Pronađi slovo i sličicu koja počinje tim slovom.',f:n=>LETTERS.filter(x=>n>8||x[0].length===1).map(x=>({a:{h:mL(x[0]),s:x[1]},b:{h:mE(x[3]),s:x[2]},p:`${x[1]} kao ${x[2]}`}))},
+ {id:'broj',n:'Broj i količina',ic:'3🍎',up:'Pronađi broj i toliko sličica.',f:n=>{const t=shuffle(THINGS);return [...Array(n<=4?6:n<=8?10:12).keys()].map(i=>({a:{h:mL(i+1),s:NUMW[i+1]},b:{h:mG(t[i],i+1),s:NUMW[i+1]},p:NUMW[i+1]}));}},
+ {id:'zbroj',n:'Zbroj i rezultat',ic:'2+1',up:'Pronađi zbroj i njegov rezultat.',f:n=>{const od=2,kr=n<=4?6:n<=8?10:13;return [...Array(kr-od+1).keys()].map(i=>{const z=i+od,x=1+rnd(z-1),y=z-x;return{a:{h:mW(`${x}+${y}`),s:`${NUMW[x]} plus ${NUMW[y]}`},b:{h:mL(z),s:NUMW[z]},p:`${NUMW[x]} plus ${NUMW[y]} je ${NUMW[z]}`};});}},
+ {id:'eng',n:'Engleski',ic:'🇬🇧',up:'Pronađi sličicu i englesku riječ.',f:()=>EN.zivotinje.items.concat(EN.hrana.items.slice(0,9)).map(x=>({a:{h:mE(x.pic),s:x.hr},b:{h:mW(x.en),en:x.en},p:x.hr,en:x.en}))},
+ {id:'glas',n:'Kako se glasa?',ic:'🐄',up:'Pronađi životinju i njezin glas.',f:()=>ANIMALS.map(a=>({a:{h:mE(a.e),s:a.n},b:{h:mW('🔊 '+a.s.replace(/, .*/,'!').replace('!!','!')),s:a.s},p:`${a.n}, ${a.s}`}))}];
+const MPOL=[['zvijezde','⭐',0,'linear-gradient(135deg,#9775fa,#5f3dc4)'],['cvijet','🌸',10,'linear-gradient(135deg,#ffc9e0,#e64980)'],['duga','🌈',20,'linear-gradient(135deg,#ff6b6b,#ffa94d,#ffe066,#69db7c,#4dabf7,#b197fc)'],['jednorog','🦄',30,'linear-gradient(135deg,#ffdeeb,#b197fc,#74c0fc)'],
+ ['dinosaur','🦖',30,'linear-gradient(135deg,#b2f2bb,#2b8a3e)'],['more','🐠',40,'linear-gradient(180deg,#99e9f2,#1971c2)'],['snijeg','❄️',40,'linear-gradient(135deg,#e7f5ff,#4dabf7)'],['svemir','🚀',60,'radial-gradient(circle at 30% 25%,#748ffc,#1b1464 75%)']];
+const MVEL=[4,6,8,10,12];
+let MS=Object.assign({v:'auto',m:'1',z:0,pol:'zvijezde'},load('memSet',{}));const mSpremi=()=>store('memSet',MS);
+const mPol=()=>MPOL.find(p=>p[0]===MS.pol)||MPOL[0];
+const mBack=p=>`<span class="mm-b" style="background:${p[3]}">${p[1]}</span>`;
+function mSeg(opts,k,spk){const s=el('div','seg');opts.forEach(([v,t,g])=>{const b=button(String(MS[k])===String(v)?'on':'',t,()=>{MS[k]=v;mSpremi();SFX.tap();[...s.children].forEach(x=>x.classList.toggle('on',x===b));say(g);},g);s.appendChild(b);});return s;}
+function modMemori(){const w=screen('Memori',home,CMM);w.appendChild(el('p','hello','Pronađi parove!'));
+  const s=el('div','mm-set');
+  s.appendChild(mSeg([['1','🙂 1 igrač','Jedan igrač.'],['2','👫 2 igrača','Dva igrača. Igrajte naizmjence.'],['zara','🐕 Protiv Zare','Igraj protiv psa Zare!']],'m'));
+  s.appendChild(mSeg([['auto','✨','Sam se namješta. Kad ti ide dobro, dobiješ više kartica.'],...MVEL.map(n=>[n,String(n),`Broj parova: ${NUMW[n]}.`])],'v'));
+  const z=button('btn soft'+(MS.z?' on':''),'👀 Zaviri',()=>{MS.z=MS.z?0:1;mSpremi();z.classList.toggle('on',!!MS.z);z.setAttribute('aria-pressed',!!MS.z);SFX.tap();say(MS.z?'Prije igre kratko ćeš vidjeti sve kartice.':'Bez zavirivanja.');},'Zaviri prije igre');z.setAttribute('aria-pressed',!!MS.z);s.appendChild(z);
+  s.appendChild(button('btn soft','🎴 Poleđine',()=>{SFX.tap();memPoledine();},'Poleđine kartica'));w.appendChild(s);
+  const g=el('div','tiles');MTEME.forEach(t=>g.appendChild(button('tile',`<span class="ic" style="background:${CMM};${[...t.ic].length>1&&t.ic!=='🇬🇧'?'font-size:32px':''}">${t.ic}</span><span class="nm">${t.n}</span>`,()=>{SFX.tap();memIgra(t);},t.n)));w.appendChild(g);
+  say('Odaberi kartice i pronađi parove!',{prompt:true});}
+function memPoledine(){const w=screen('Poleđine kartica',modMemori,CMM);w.appendChild(el('p','hello','Odaberi poleđinu kartica'));const ima=load('memPol',['zvijezde']);const g=el('div','mm-p');
+  MPOL.forEach(p=>{const moja=ima.includes(p[0]);const b=button((MS.pol===p[0]?'on':'')+(moja?'':' no'),`${mBack(p)}<span>${moja?(MS.pol===p[0]?'✔ odabrano':'tvoja'):p[2]+' ⭐'}</span>`,()=>{
+    if(!moja){if(stars<p[2]){SFX.no();say(`Za ovu poleđinu treba ${p[2]} zvjezdica. Ti ih imaš ${stars}.`);return;}stars-=p[2];store('stars',stars);updStars();store('memPol',[...ima,p[0]]);confetti(60);SFX.win();}else SFX.tap();
+    MS.pol=p[0];mSpremi();memPoledine();say('Super, ovo je tvoja nova poleđina!');},p[0]);g.appendChild(b);});
+  w.appendChild(g);say('Dodirni poleđinu koju želiš. Nove se kupuju zvjezdicama.',{prompt:true});}
+function memPar(t,n){const out=[],sv=new Set();for(const p of shuffle(t.f(n))){if(sv.has(p.p))continue;sv.add(p.p);out.push(p);if(out.length===n)break;}return out;}
+/* put=true: kratka igra u Današnjem putu */
+function memIgra(t,put){const P=put?pathCtx:null;const lvAll=load('memLv',{});let li=lvAll[t.id]||0;const mod=P?'1':String(MS.m);
+  let n=P?4:MS.v==='auto'?MVEL[li]:+MS.v;const parovi=memPar(t,n);n=parovi.length;
+  const kart=shuffle(parovi.flatMap((p,i)=>[{i,p,...p.a},{i,p,...p.b}]));
+  const w=screen(P?`Današnji put ${P.i+1}/${P.n}`:t.n,P?()=>{pathCtx=null;home();}:modMemori,CMM);
+  const top=el('div','mm-top');w.appendChild(top);const g=el('div','mm-g');w.appendChild(g);
+  let ot=[],nadjeno=0,potezi=0,kljuc=true,red=0;const bod=[0,0];const pam=new Map();const zivo=()=>document.body.contains(g);
+  const ime=['Leona',mod==='zara'?'🐕 Zara':'2. igrač'];const kb='mem-'+t.id+'-'+n,naj=load('memNaj',{})[t.id+n];
+  const crtajTop=()=>{top.innerHTML='';if(mod==='1'){top.appendChild(el('span','','👆 '+potezi));top.appendChild(el('span','',`🃏 ${nadjeno} / ${n}`));if(naj&&!P)top.appendChild(el('span','','🏆 '+naj));}
+    else ime.forEach((x,i)=>top.appendChild(el('span',red===i?'on':'',`${x}: ${bod[i]}`)));};
+  const reci=c=>{if(c.en)sayEn(c.en);else say(c.s);};
+  const bs=kart.map((c,k)=>{const b=button('mm-c',`<span class="mm-i">${mBack(mPol())}<span class="mm-f">${c.h}</span></span>`,()=>{if(kljuc||(mod==='zara'&&red===1))return;okreni(k);},'kartica '+(k+1));b.style.animationDelay=(k*.03)+'s';g.appendChild(b);return b;});
+  function raspored(){if(!zivo()){removeEventListener('resize',raspored);return;}const N=kart.length,W=Math.min(view.clientWidth-28,980),H=Math.max(260,innerHeight-g.getBoundingClientRect().top-view.scrollTop-22);let best=null;const mj=H=>{
+    for(let c=2;c<=12;c++){if(N%c&&!(N===20&&c===6))continue;const r=Math.ceil(N/c);const cw=Math.min((W-(c-1)*8)/c,((H-(r-1)*8)/r)/1.25,165);if(!best||cw>best[0])best=[cw,c];}};mj(H);for(let h=H;best[0]<58&&h<H*2.5;h+=40){best=null;mj(h);}
+    g.style.setProperty('--cw',Math.floor(best[0])+'px');g.style.gridTemplateColumns=`repeat(${best[1]},var(--cw))`;}
+  function zapamti(k){if(mod==='zara'&&Math.random()<(n<=6?.4:.5))pam.set(k,kart[k].i);}
+  function okreni(k){const b=bs[k];if(b.classList.contains('up'))return;b.classList.add('up');SFX.tap();b.setAttribute('aria-label',kart[k].en||kart[k].s);ot.push(k);zapamti(k);
+    if(ot.length<2){reci(kart[k]);return;}
+    const [x,y]=ot;ot=[];potezi++;kljuc=true;
+    if(kart[x].i===kart[y].i){const p=kart[x].p;nadjeno++;bod[red]++;pam.delete(x);pam.delete(y);setTimeout(()=>{if(!zivo())return;[x,y].forEach(q=>bs[q].classList.add('par'));SFX.ok();crtajTop();
+        if(p.en){say('Par! '+cap(p.p));sayEn(p.en,{queue:true});}else say(`Par! ${cap(p.p)}`);if(nadjeno===n)setTimeout(()=>zivo()&&kraj(),1700);else{kljuc=false;if(mod==='zara'&&red===1)setTimeout(zara,1500);}},380);}
+    else{reci(kart[y]);setTimeout(()=>{if(!zivo())return;[x,y].forEach(q=>{bs[q].classList.remove('up');bs[q].setAttribute('aria-label','kartica '+(q+1));});if(mod!=='1'){red=1-red;sayPolite(mod==='zara'?(red?'Zara je na redu.':'Ti si na redu!'):(red?'Na redu je drugi igrač.':'Na redu je Leona.'));}crtajTop();kljuc=false;if(mod==='zara'&&red===1)setTimeout(zara,1300);},1350);}
+    crtajTop();}
+  /* Zara pamti samo dio kartica i zna pogriješiti */
+  function zara(){if(!zivo()||red!==1)return;const sl=kart.map((_,k)=>k).filter(k=>!bs[k].classList.contains('up'));[...pam.keys()].forEach(k=>{if(Math.random()<.15)pam.delete(k);});
+    const zn=[...pam.keys()].filter(k=>sl.includes(k));let a=null,b=null;for(const k of zn){const d=zn.find(q=>q!==k&&pam.get(q)===pam.get(k));if(d!=null){a=k;b=d;break;}}
+    if(a==null){const nep=sl.filter(k=>!zn.includes(k));a=pick(nep.length?nep:sl);const d=zn.find(q=>q!==a&&pam.get(q)===kart[a].i);b=d!=null?d:pick(sl.filter(k=>k!==a));}
+    okreni(a);setTimeout(()=>{if(zivo())okreni(b);},1300);}
+  function kraj(){const dobro=potezi<=Math.ceil(n*2.2);if(P){P.score+=dobro?P.rounds:Math.max(0,P.rounds-1);stat('Memori',dobro);addStar(1);SFX.win();confetti(80);say('Bravo! Pronašla si sve parove.');setTimeout(()=>{if(zivo()&&pathCtx===P)P.next();},2000);return;}
+    const w2=screen(t.n,modMemori,CMM);const c=el('div','card');let txt,em='🃏',zv;
+    if(mod==='1'){zv=potezi<=Math.ceil(n*1.7)?3:potezi<=Math.ceil(n*2.6)?2:1;const N=load('memNaj',{}),r=!N[t.id+n]||potezi<N[t.id+n];if(r){N[t.id+n]=potezi;store('memNaj',N);}
+      txt=`Pronašla si sve parove! Broj poteza: ${potezi}.`+(r&&naj?' To je tvoj novi rekord!':'');em=r&&naj?'🏆':'🎉';stat('Memori: '+t.n.toLowerCase(),dobro);
+      if(MS.v==='auto'){const st=li;if(dobro&&li<MVEL.length-1)li++;else if(potezi>n*3.6&&li>0)li--;if(li!==st){lvAll[t.id]=li;store('memLv',lvAll);if(li>st)txt+=' Sljedeći put dobit ćeš više kartica.';}}}
+    else{const d=bod[0]-bod[1];zv=mod==='zara'?(d>0?3:d===0?2:1):2;stat('Memori: '+t.n.toLowerCase(),true);em=d===0?'🤝':d>0?'🏆':mod==='zara'?'🐕':'🏆';
+      txt=(d===0?'Neriješeno! Oboje ste super.':d>0?'Pobjeda: Leona!':mod==='zara'?'Ovaj put je bolja Zara. Probaj opet, možeš je pobijediti!':'Pobjeda: 2. igrač!')+` Rezultat: ${bod[0]} : ${bod[1]}.`;}
+    addStar(zv);SFX.win();confetti(140);c.appendChild(el('div','emo',em));c.appendChild(el('div','word','Bravo, Leona!'));c.appendChild(el('p','sub',txt+` Dobila si ${zv} ⭐`));
+    const r=el('div','row');r.appendChild(button('btn','Još jednom',()=>{SFX.tap();memIgra(t);}));r.appendChild(button('btn soft','Druge kartice',()=>{SFX.tap();modMemori();}));c.appendChild(r);w2.appendChild(c);say('Bravo Leona! '+txt.replace('2. igrač','drugi igrač').replace(/ Rezultat: (\d+) : (\d+)/,(m,a,b)=>` Rezultat je ${a} naprema ${b}`),{prompt:true});}
+  crtajTop();raspored();addEventListener('resize',raspored);
+  const uvod=(t.up||'Pronađi dvije iste kartice.')+(mod==='2'?' Igrajte naizmjence.':mod==='zara'?' Ti počinješ, a onda je na redu Zara.':'');
+  if(MS.z&&!P){say('Dobro pogledaj i zapamti!',{prompt:true});setTimeout(()=>{if(!zivo())return;bs.forEach(b=>b.classList.add('up'));setTimeout(()=>{if(!zivo())return;bs.forEach(b=>b.classList.remove('up'));lastPrompt=uvod;say(uvod);setTimeout(()=>{kljuc=false;},450);},1600+n*420);},700);}
+  else{say(uvod,{prompt:true});setTimeout(()=>{kljuc=false;},300);}
+  if(window.__memTest)window.__mem={kart,bs,get kljuc(){return kljuc;},get red(){return red;},bod};}
+function pathMemo(){memIgra(pick(MTEME.filter(t=>!['zbroj','eng'].includes(t.id)||LVL)),true);}
+MODS.splice(MODS.findIndex(m=>m.n==='Dinosauri')+1,0,{n:'Memori',c:CMM,ic:'🃏',go:()=>modMemori()});
+AREAS.push(['Memori','🃏',['Memori'],[3,12,30]]);
+PATH.push([pathMemo,'Memori','Memori','🃏']);
+
+/* ================= MIJEŠANJE BOJA: nove igre ================= */
+AREAS.find(a=>a[0]==='Boje')[2].push('Slastičarnica boja','Pogodi nijansu','Krug boja','Slikaj i miješaj');
+modMijesanje=function(){menu('Miješanje boja',CC,'Što nastaje kad miješamo boje?',[{n:'Miješaj boje',ic:'🥣',go:mijesaj},{n:'Slikaj i miješaj',ic:'🖌️',go:slikaj},{n:'Kap po kap',ic:'💧',go:kapi},{n:'Slastičarnica boja',ic:'🍦',go:slasticarnica},{n:'Pogodi nijansu',ic:'🎯',go:nijansa},{n:'Krug boja',ic:'🎡',go:krugBoja},
+  {n:'Napravi ovu boju',ic:'🧪',go:napraviBoju},{n:'Što će nastati?',ic:'🔮',go:stoNastaje},{n:'Svjetlije – tamnije',ic:'🌗',go:svjetlije},{n:'Recept za boju',ic:'📜',go:recept},{n:'Moja zbirka boja',ic:'🏆',go:zbirka}],modBoje);};
+/* ime boje po kapima: kad je svake jednako, vrijedi poznato pravilo (crvena i bijela = roza) */
+function kapName(d,h){const k=Object.keys(d).filter(n=>d[n]);if(k.length>1&&k.every(n=>d[n]===d[k[0]])&&MIX2[mixKey(k)])return MIX2[mixKey(k)];if(k.length===1)return k[0];return colorName(h);}
+/* --- zbirka otkrivenih boja --- */
+const ZB=[...new Set([...BASE8,...Object.values(MIX2)])];
+function otkrij(n){if(!ZB.includes(n)||BASE5.includes(n))return false;const z=load('zbirka',[]);if(z.includes(n))return false;z.push(n);store('zbirka',z);addStar();toast(`🎨 Nova boja u zbirci: ${n}!`);
+  if(ZB.every(x=>BASE5.includes(x)||z.includes(x)))setTimeout(()=>{confetti(200);SFX.win();addStar(10);toast('🏆 Cijela zbirka boja! Još 10 ⭐');},2600);return true;}
+function zbirka(){const w=screen('Moja zbirka boja',modMijesanje,CC);const z=load('zbirka',[]);const ima=n=>BASE5.includes(n)||z.includes(n);const k=ZB.filter(ima).length;
+  w.appendChild(el('p','hello',`Otkriveno: ${k} od ${ZB.length} boja`));const g=el('div','zb');
+  ZB.forEach(n=>{const on=ima(n);const rc=Object.keys(MIX2).find(q=>MIX2[q]===n);g.appendChild(button('',on?`${blobC(namedHex(n)||PIG[n].h,58)}<span>${n}</span>`:'<span class="mxb q">?</span><span>skrivena</span>',()=>{SFX.tap();
+    const r=rc?rc.split('+'):null,rt=r?r.slice(0,-1).join(', ')+' i '+r[r.length-1]:'';say(on?cap(n)+(BASE5.includes(n)?'. To je osnovna boja.':r?`. Nastaje kad se pomiješaju ${rt}.`:'.'):`Ova boja je još skrivena. Pomiješaj: ${rt}.`);},on?n:'skrivena boja'));});
+  w.appendChild(g);say(`U tvojoj zbirci je ${k} od ${ZB.length} boja. Dodirni upitnik i čut ćeš kako otkriti novu boju.`,{prompt:true});}
+
+/* --- Slikaj i miješaj: mokra boja se miješa na papiru --- */
+function slikaj(){const w=screen('Slikaj i miješaj',modMijesanje,CC);w.appendChild(el('p','sub','Slikaj jednom bojom preko druge i gledaj što nastane!'));
+  const lz=innerWidth>innerHeight;const W=lz?440:300,H=lz?250:330;const box=el('div','sl-box');const cv=document.createElement('canvas');cv.width=W;cv.height=H;box.appendChild(cv);const x=cv.getContext('2d');
+  const vel=()=>{if(!document.body.contains(box)){removeEventListener('resize',vel);return;}const s=Math.max(.6,Math.min((Math.min(view.clientWidth,980)-36)/W,(innerHeight-(lz?282:400))/H));box.style.width=W*s+'px';box.style.height=H*s+'px';};
+  const N=W*H,A=[0,1,2,3,4].map(()=>new Float32Array(N)),maska=new Float32Array(N),im=x.createImageData(W,H);let boja='žuta',r=15,dolje=false,lx=0,ly=0,uz=[],napravljeno=0;
+  const pig=n=>{const p=PIG[n];return p.w?[0,0,0,1,0]:p.k?[0,0,0,0,1]:[...p.v,0,0];};
+  function celija(i){let R=A[0][i],Y=A[1][i],B=A[2][i],ww=A[3][i],k=A[4][i];const m=Math.max(R,Y,B),b=ukup(i);let c=m>0?ryb2rgb(R/m,Y/m,B/m):k?[.13,.13,.13]:[1,1,1];
+    if(b>0){if(m>0||k){const f=ww/b*.9;c=c.map(v=>v+(1-v)*f);}if(m>0||ww){const f=k/b*.8;c=c.map(v=>v*(1-f)+.1*f);}}return c;}
+  /* sekundarne boje imaju dvije sastavnice, a broje se kao jedna kap */
+  const T=new Float32Array(N),bit=new Uint8Array(N);const ukup=i=>T[i];
+  function crtaj(x0,y0,x1,y1){for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++){const i=yy*W+xx,a=Math.min(1,T[i]),c=a?celija(i):[1,1,1],P=[1,.992,.968];for(let q=0;q<3;q++)im.data[i*4+q]=255*(P[q]*(1-a)+c[q]*a);im.data[i*4+3]=255;}
+    x.putImageData(im,0,0,x0,y0,x1-x0+1,y1-y0+1);}
+  function pecat(cx,cy){const v=boja?pig(boja):null;const x0=Math.max(0,Math.floor(cx-r)),x1=Math.min(W-1,Math.ceil(cx+r)),y0=Math.max(0,Math.floor(cy-r)),y1=Math.min(H-1,Math.ceil(cy+r));
+    for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++){const d=Math.hypot(xx-cx,yy-cy);if(d>r)continue;const i=yy*W+xx,a=Math.min(1,(r-d)/3.5);
+      if(!v){for(const q of A)q[i]*=1-a;T[i]*=1-a;if(T[i]<.1)bit[i]=0;continue;}const dl=a-maska[i];if(dl<=0)continue;maska[i]=a;const bt=1<<BASE8.indexOf(boja);if(T[i]>.4&&(i&7)===0)uz.push(i);if(a>.5)bit[i]|=bt;if(T[i]>3){const f=3/T[i];for(const q of A)q[i]*=f;T[i]=3;}for(let q=0;q<5;q++)A[q][i]+=v[q]*dl;T[i]+=dl;}
+    if(x1>=x0&&y1>=y0)crtaj(x0,y0,x1,y1);}
+  const tocka=e=>{const q=cv.getBoundingClientRect();return[(e.clientX-q.left)/q.width*W,(e.clientY-q.top)/q.height*H];};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(dolje)return;dolje=e.pointerId;maska.fill(0);uz=[];try{cv.setPointerCapture(e.pointerId);}catch(_){}[lx,ly]=tocka(e);pecat(lx,ly);});
+  cv.addEventListener('pointermove',e=>{if(dolje!==e.pointerId||dolje===false)return;for(const ev of(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){const[px,py]=tocka(ev);const d=Math.hypot(px-lx,py-ly),k=Math.max(1,Math.ceil(d/(r/3)));for(let j=1;j<=k;j++)pecat(lx+(px-lx)*j/k,ly+(py-ly)*j/k);lx=px;ly=py;}});
+  const gore=e=>{if(dolje!==e.pointerId)return;dolje=false;if(!boja||uz.length<14)return;const h={};uz.forEach(i=>{const q=BASE8.filter((_,b)=>bit[i]>>b&1);const n=q.length>1?mixName(q):boja;h[n]=(h[n]||0)+1;});
+    const top=Object.entries(h).sort((a,b)=>b[1]-a[1])[0];if(top[0]===boja||top[1]<uz.length*.3)return;SFX.pop();say(`Nastala je ${top[0]}!`);otkrij(top[0]);if(++napravljeno===5){stat('Slikaj i miješaj',true);addStar();}};
+  cv.addEventListener('pointerup',gore);cv.addEventListener('pointercancel',gore);
+  w.appendChild(box);const pots=el('div','pots sm');BASE8.forEach(n=>pots.appendChild(potBtn(n,()=>{boja=n;ozn();SFX.pop();say(n);})));
+  const gum=button('btn soft','🧽',()=>{boja=null;ozn();SFX.tap();say('Spužvica.');},'Spužvica');const ozn=()=>{[...pots.children].forEach(b=>b.classList.toggle('sel',b.dataset.n===boja));gum.style.outline=boja?'':'4px solid var(--ink)';};
+  w.appendChild(pots);const rw=el('div','row');const k=button('btn soft','🖌️ Tanki',()=>{r=r===15?26:r===26?8:15;k.textContent=r===8?'🖌️ Tanki':r===15?'🖌️ Srednji':'🖌️ Debeli';SFX.tap();},'Debljina kista');k.textContent='🖌️ Srednji';
+  rw.appendChild(k);rw.appendChild(gum);rw.appendChild(button('btn soft','📄 Novi papir',()=>{A.forEach(q=>q.fill(0));T.fill(0);bit.fill(0);crtaj(0,0,W-1,H-1);SFX.tap();},'Novi papir'));w.appendChild(rw);
+  crtaj(0,0,W-1,H-1);ozn();vel();addEventListener('resize',vel);say('Naslikaj nešto žutom, pa preko toga plavom. Što će nastati?',{prompt:true});}
+
+/* --- Slastičarnica boja --- */
+const sladSVG=h=>`<svg viewBox="0 0 64 92"><path d="M14 44h36L32 90z" fill="#e0a458" stroke="#a9702c" stroke-width="2" stroke-linejoin="round"/><path d="M22 46l14 30M32 46l8 18M42 46L28 76M32 46l-8 18" stroke="#a9702c" stroke-width="1.6" fill="none"/><path d="M10 42a22 24 0 1 1 44 0q-4 7-9 2q-5 7-11 1q-6 7-12 0q-7 5-12-3z" fill="${h}" stroke="rgba(0,0,0,.28)" stroke-width="2"/><ellipse cx="24" cy="26" rx="5" ry="8" fill="#fff" opacity=".45"/></svg>`;
+function slasticarnica(){const N=5;let round=0,miss=0;const kup=shuffle(['🐻','🐰','🦊','🐼','🦁','🐸','🐧','🐨','🐯','🐷']);const laki=['crvena+žuta','plava+žuta','crvena+plava','bijela+crvena','bijela+plava','bijela+ljubičasta','plava+zelena','bijela+žuta'];
+  const red=[];for(const q of shuffle(Object.keys(MIX2).filter(q=>LVL?q.split('+').length<=3:laki.includes(q))))if(!red.includes(MIX2[q])&&!BASE8.slice(0,3).includes(MIX2[q]))red.push(MIX2[q]);
+  function next(){if(round>=N)return bojeDone('Slastičarnica boja','Slastičarnica boja',slasticarnica,'Svi su dobili svoj sladoled!',miss<2?3:miss<5?2:1);
+    const cilj=red[round],w=screen('Slastičarnica boja',modMijesanje,CC);let sel=[],zak=false,krivo=0;const dots=el('div','dots');for(let i=0;i<N;i++)dots.appendChild(el('i',i<round?'on':''));w.appendChild(dots);
+    const rw=el('div','sc-row');const kp=el('div','sc-k',kup[round]);rw.appendChild(kp);rw.appendChild(el('div','sc-ob',`${sladSVG(namedHex(cilj)||mixHex(cilj.split('+')))}<span>${cilj}</span>`));const moj=el('div','sc-ob',sladSVG('#f1eff7')+'<span>?</span>');w.appendChild(rw);
+    const pots=el('div','pots many');BASE8.forEach(n=>pots.appendChild(potBtn(n,()=>{if(zak)return;SFX.pop();if(sel.includes(n))sel=sel.filter(q=>q!==n);else{if(sel.length===3)sel.shift();sel.push(n);say(n);}osv();})));w.appendChild(pots);
+    const go=button('btn','🍦 Posluži',()=>{if(zak||sel.length<2)return;const r=mixName(sel);zak=true;if(r===cilj){otkrij(r);SFX.ok();confetti(50);kp.classList.add('hop');round++;sayThen(`Mljac! ${cap(r)}, baš kako treba!`,()=>{if(document.body.contains(kp))next();},700);}
+      else{miss++;krivo++;SFX.no();const tr=Object.keys(MIX2).find(q=>MIX2[q]===cilj&&(LVL||laki.includes(q)));say(`To je ${r}. Treba ${cilj}.`+(krivo>1?` Probaj: ${tr.split('+').join(' i ')}.`:' Probaj ponovno!'));setTimeout(()=>{sel=[];zak=false;osv();if(krivo>1)tr.split('+').forEach(q=>pots.querySelector(`[data-n="${q}"]`).classList.add('boing'));},1500);}},'Posluži');
+    function osv(){[...pots.children].forEach(b=>b.classList.toggle('sel',sel.includes(b.dataset.n)));moj.innerHTML=sladSVG(sel.length?mixHex(sel):'#f1eff7')+`<span>${sel.length?'':'?'}</span>`;go.disabled=sel.length<2;}
+    const r2=el('div','sc-row');r2.appendChild(moj);r2.appendChild(go);w.appendChild(r2);osv();say(`Dobar dan! Želim sladoled. Boja: ${cilj}. Koje boje ćeš pomiješati?`,{prompt:true});}
+  next();}
+
+/* --- Pogodi nijansu --- */
+function nijansa(){const N=4;let round=0,pomoc=0;const REC=LVL?[{žuta:3,crvena:1},{žuta:1,plava:3},{bijela:3,plava:1},{bijela:2,crvena:1,žuta:1},{crvena:3,plava:1},{bijela:3,crna:1},{bijela:3,ljubičasta:1},{zelena:3,crna:1},{žuta:3,zelena:1},{bijela:2,plava:1,žuta:1}]:[{žuta:2,crvena:1},{žuta:2,plava:1},{bijela:2,crvena:1},{crvena:1,plava:1},{bijela:2,plava:1},{bijela:1,crna:1},{žuta:1,plava:2},{bijela:2,zelena:1}];
+  const red=shuffle(REC).slice(0,N);const zb=o=>Object.values(o).reduce((a,b)=>a+b,0);
+  function next(){if(round>=N)return bojeDone('Pogodi nijansu','Pogodi nijansu',nijansa,'Pogodila si sve nijanse!',pomoc<2?3:2);
+    const rec=red[round],cilj=mixRGB(rec),w=screen('Pogodi nijansu',modMijesanje,CC);const d={};let zak=false;const dots=el('div','dots');for(let i=0;i<N;i++)dots.appendChild(el('i',i<round?'on':''));w.appendChild(dots);
+    w.appendChild(el('div','prompt','Napravi istu boju!'));const rw=el('div','pg-row');const L=el('div','','traži se');const b1=el('div','bowl');b1.style.background=cilj;L.appendChild(b1);const D=el('div','','tvoja');const b2=el('div','bowl drops');D.appendChild(b2);rw.appendChild(L);rw.appendChild(D);w.appendChild(rw);
+    const m=el('div','pg-m','<i></i>');w.appendChild(m);const cnt=el('div','dropcnt');w.appendChild(cnt);
+    const osv=()=>{const h=mixRGB(d);b2.style.background=h||'#fff';cnt.innerHTML=BASE8.filter(n=>d[n]).map(n=>`<span><i style="background:${PIG[n].h}"></i>× ${d[n]}</span>`).join('');let s=0;if(h){const a=hx(h),c=hx(cilj);s=Math.max(.05,1-Math.hypot(a[0]-c[0],a[1]-c[1],a[2]-c[2])/230);}m.firstChild.style.width=s*100+'%';return s;};
+    const nadoda=shuffle(['crvena','žuta','plava','bijela','crna','zelena'].filter(n=>!rec[n])).slice(0,LVL?3:1);const pots=el('div','pots many');BASE8.filter(n=>rec[n]||nadoda.includes(n)).forEach(n=>pots.appendChild(potBtn(n,()=>{if(zak)return;if(zb(d)>=12){SFX.no();say('Zdjela je puna! Prolij je pa probaj ponovno.');return;}
+      d[n]=(d[n]||0)+1;SFX.pop();const k=el('span','drop');k.style.background=PIG[n].h;b2.appendChild(k);setTimeout(()=>k.remove(),600);if(osv()>.955&&Object.keys(rec).every(q=>d[q])){zak=true;m.firstChild.style.width='100%';SFX.ok();confetti(60);otkrij(kapName(rec,cilj));round++;sayThen('Pogodila si! Boje su iste.',()=>{if(document.body.contains(pots))next();},700);}})));
+    w.appendChild(pots);const r=el('div','row');r.appendChild(button('btn soft','💡 Pomoć',()=>{if(zak)return;pomoc++;SFX.tap();const kr=Object.keys(d).find(n=>d[n]&&!rec[n]);if(kr){say(`U ovoj boji nema ${colGen(kr)}. Prolij pa probaj ponovno.`);return;}
+      const T=zb(d)||1,F=zb(rec);const n=Object.keys(rec).sort((a,b)=>(rec[b]/F-(d[b]||0)/T)-(rec[a]/F-(d[a]||0)/T))[0];say(`Dodaj još malo ${colGen(n)}.`);},'Pomoć'));
+    r.appendChild(button('btn soft','🫗 Prolij',()=>{if(zak)return;Object.keys(d).forEach(k=>delete d[k]);SFX.tap();osv();},'Prolij'));w.appendChild(r);osv();say('Dodaj kapi tako da tvoja boja bude ista kao lijeva. Traka pokazuje koliko si blizu.',{prompt:true});}
+  next();}
+
+/* --- Krug boja --- */
+function krugBoja(){const K=LVL?['crvena','crvenonarančasta','narančasta','žutonarančasta','žuta','žutozelena','zelena','tirkizna','plava','plavoljubičasta','ljubičasta','boja maline']:['crvena','narančasta','žuta','zelena','plava','ljubičasta'];
+  const M=K.length,zna=K.map((n,i)=>LVL?i%2===0:i%2===0),rup=shuffle(K.map((_,i)=>i).filter(i=>!zna[i]));let k=0,miss=0;const w=screen('Krug boja',modMijesanje,CC);const pr=el('div','prompt','');w.appendChild(pr);
+  const pt=(a,r)=>`${(100+r*Math.sin(a)).toFixed(1)} ${(100-r*Math.cos(a)).toFixed(1)}`;const box=el('div','',`<svg class="kr-svg" viewBox="0 0 200 200">${K.map((n,i)=>{const a=(i-.5)*2*Math.PI/M,b=(i+.5)*2*Math.PI/M;return `<path data-i="${i}" d="M${pt(a,38)}L${pt(a,95)}A95 95 0 0 1 ${pt(b,95)}L${pt(b,38)}A38 38 0 0 0 ${pt(a,38)}Z" fill="${zna[i]?namedHex(n)||PIG[n].h:'#ece9f4'}"/>`;}).join('')}</svg>`);w.appendChild(box);
+  const sv=box.querySelector('svg'),ps=[...sv.querySelectorAll('path')];ps.forEach((p,i)=>p.addEventListener('click',()=>{SFX.tap();say(zna[i]?K[i]:'Ova boja još nedostaje.');}));const op=el('div','pots many');w.appendChild(op);
+  function next(){ps.forEach(p=>p.classList.remove('nx'));op.innerHTML='';if(k>=rup.length){sv.classList.add('done');pr.textContent='Krug je cijeli!';say('Krug boja je cijeli!');setTimeout(()=>{if(document.body.contains(sv))bojeDone('Krug boja','Krug boja',krugBoja,'Između dvije boje uvijek je ona koja nastane kad ih pomiješaš.',miss<2?3:2);},2200);return;}
+    const i=rup[k],a=K[(i+M-1)%M],b=K[(i+1)%M];ps[i].classList.add('nx');pr.innerHTML=`${blobC(namedHex(a),44)} + ${blobC(namedHex(b),44)} = ?`;
+    const izb=shuffle([K[i],...shuffle(rup.map(q=>K[q]).filter(q=>q!==K[i])).slice(0,LVL?3:2)]);izb.forEach(n=>{const bt=button('pot','',()=>{if(zna[i]||bt.disabled)return;if(n===K[i]){zna[i]=true;ps[i].classList.remove('nx');ps[i].style.fill=namedHex(n)||PIG[n].h;SFX.ok();confetti(30);otkrij(n);k++;sayThen(`${cap(n)}!`,()=>{if(document.body.contains(sv))next();},400);}else{miss++;SFX.no();bt.disabled=true;bt.style.opacity=.3;say(`To je ${n}. Probaj drugu.`);}},n);bt.style.background=namedHex(n)||PIG[n].h;op.appendChild(bt);});
+    say(`Koja boja nastaje između? ${cap(a)} i ${b}.`,{prompt:true});}
+  next();}
+
 
 applyKid();KID?home():kidSetup(true);
 window.__app={enBroji,leonaKaze,micBlocked,pageSvg,PAGES,modEngleski,enGrid,enQuiz,modKalendar,danasScreen,mjeseciScreen,mjeseciQuiz,obuciQuiz,modPromet,semaforQuiz,prijeciQuiz,znakQuiz,vozilaGrid,vozilaQuiz,programer,modProgramer,modUsporedi,suprotnoQuiz,gdjeQuiz,duljeQuiz,tezeQuiz,velicina,rimeQuiz,zadnjiQuiz,porediQuiz,modZdravlje,tijelo2Quiz,tanjurQuiz,navikeQuiz,zubi,modZanimanja,zanGrid,alatQuiz,trebamQuiz,modOtpad,kanteScreen,otpadQuiz,modSvemir,sustav,planetiGrid,danNocQuiz,svemirQuiz,birthdayScreen,adventScreen,modSnimi,daysToBirthday,home,nestalo,modHrvatska,zastava,factGrid,hrKviz,zastavaQuiz,modLinije,lineTrace,dots,labirint,modBrojalice,brojalica,modVrt,modMedalje,kvizLR,modKviz,kvizRun,glasQuiz,slozi,slogQuiz,citajQuiz,redniQuiz,usporediQuiz,piktoQuiz,novacQuiz,plati,satQuiz,memory,nizQuiz,uljezQuiz,slagalica,sjenaQuiz,modSlikovnice,story,storyQuiz,daniScreen,daniQuiz,dobaQuiz,tijeloQuiz,vocQuiz,prometQuiz,liceQuiz,sitQuiz,doQuiz,modGlazba,startPath,parentCorner,restScreen,modBrojke,home,modSlova,slovaQuiz,traceScreen,colorPage,modBojanka,mijesaj,zbrojiQuiz,obliciGrid,zivGrid,brojCard,say};
