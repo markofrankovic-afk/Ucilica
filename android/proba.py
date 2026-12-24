@@ -25,15 +25,29 @@ fps="new Promise(r=>{let n=0,t=performance.now();const f=()=>{n++;const d=perfor
 scr="JSON.stringify([document.body.dataset.scr,[...document.querySelectorAll('.scr.on,.screen.on')].map(e=>e.id).join()])"
 def klik(t):return ev("(()=>{const b=[...document.querySelectorAll('button')].find(b=>b.getClientRects().length&&b.textContent.includes("+json.dumps(t)+"));if(!b)return'nema gumba';b.scrollIntoView({block:'center'});b.click();return document.getElementById('title').textContent})()")
 top=lambda:(sh('dumpsys activity activities | grep -m1 topResumedActivity') or '?')[-90:]
-shot('ime');T('upis imena',ev("(()=>{const i=document.querySelector('.kidinp');i.scrollIntoView({block:'center'});const r=i.getBoundingClientRect();return Math.round((r.left+r.width/2)*devicePixelRatio)+' '+Math.round((r.top+r.height/2)*devicePixelRatio)})()"))
-time.sleep(1);xy=ev("(()=>{const r=document.querySelector('.kidinp').getBoundingClientRect();return Math.round((r.left+r.width/2)*devicePixelRatio)+' '+Math.round((r.top+r.height/2)*devicePixelRatio)})()");sh('input tap '+xy);time.sleep(3);shot('tipkovnica')
-T('polje vidljivo uz tipkovnicu',ev("(()=>{const r=document.querySelector('.kidinp').getBoundingClientRect();return [Math.round(r.bottom),innerHeight,r.bottom<=innerHeight].join()})()"))
-sh('input text Leona');time.sleep(2);T('upisano',ev("document.querySelector('.kidinp').value"));back();T('Gotovo',klik('Gotovo'));time.sleep(2);shot('pocetna')
-T('Snimi glas',ev("[...document.querySelectorAll('.tile')].some(t=>t.textContent.includes('Snimi'))"))
+def slobodno():
+    for q in range(8):
+        f=sh('dumpsys window | grep mCurrentFocus')
+        if 'razvoj/' in f and 'Not Responding' not in f:return 'aplikacija ima fokus'
+        print('smeta:',f,flush=True)
+        if 'Not Responding' in f and 'mfdigital' not in f:
+            x=sh('uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml');import re
+            m=re.search(r'text="(?:Wait|Close app)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
+            if m:a=list(map(int,m.groups()));sh(f'input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}')
+        elif 'mfdigital' in f and 'Not Responding' in f:return 'UČILICA NE ODGOVARA'
+        else:sh('am start -n '+P+'/hr.mfdigital.'+D+'.MainActivity')
+        time.sleep(5)
+    return 'NIJE U FOKUSU'
+T('fokus',slobodno())
 for _ in range(4):ev("speechSynthesis.speak(new SpeechSynthesisUtterance('bok'))");time.sleep(1)
 while 'razvoj/' not in sh('dumpsys window | grep mCurrentFocus') or sh('uiautomator dump /sdcard/u.xml >/dev/null; grep -c Hrvatski /sdcard/u.xml')!='0':
     shot('poruka-glas');sh('input keyevent BACK');time.sleep(2)
     if N[0]>9:break
+T('fokus 2',slobodno());shot('ime');T('upis imena',ev("(()=>{const i=document.querySelector('.kidinp');i.scrollIntoView({block:'center'});const r=i.getBoundingClientRect();return Math.round((r.left+r.width/2)*devicePixelRatio)+' '+Math.round((r.top+r.height/2)*devicePixelRatio)})()"))
+time.sleep(1);xy=ev("(()=>{const r=document.querySelector('.kidinp').getBoundingClientRect();return Math.round((r.left+r.width/2)*devicePixelRatio)+' '+Math.round((r.top+r.height/2)*devicePixelRatio)})()");sh('input tap '+xy);time.sleep(3);shot('tipkovnica')
+T('polje vidljivo uz tipkovnicu',ev("(()=>{const r=document.querySelector('.kidinp').getBoundingClientRect();return [Math.round(r.bottom),innerHeight,r.bottom<=innerHeight].join()})()"))
+sh('input text Leona');time.sleep(2);T('upisano',ev("document.querySelector('.kidinp').value"));back();T('Gotovo',klik('Gotovo'));time.sleep(2);shot('pocetna')
+T('Snimi glas',ev("[...document.querySelectorAll('.tile')].some(t=>t.textContent.includes('Snimi'))"))
 T('Škola',klik('Škola'));time.sleep(2);shot('skola');back();T('natrag na',ev("document.getElementById('title').textContent"))
 T('verzija',ev("document.querySelector('.ver').textContent"))
 def vis():return ev("[document.documentElement.scrollWidth<=innerWidth,Math.round([...document.querySelectorAll('.mm-c')].pop().getBoundingClientRect().bottom)<=innerHeight].join()")
