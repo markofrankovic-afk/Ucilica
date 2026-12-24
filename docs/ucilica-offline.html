@@ -2494,7 +2494,7 @@ function parentExtras(){const w=view.querySelector('.wrap');if(!w)return;const c
   MODS.forEach(mo=>{const b=button('areab'+(HIDDEN.includes(mo.n)?'':' on'),(HIDDEN.includes(mo.n)?'🚫 ':'✔ ')+mo.n,()=>{HIDDEN=HIDDEN.includes(mo.n)?HIDDEN.filter(x=>x!==mo.n):[...HIDDEN,mo.n];store('hidden',HIDDEN);const on=!HIDDEN.includes(mo.n);b.classList.toggle('on',on);b.textContent=(on?'✔ ':'🚫 ')+mo.n;});ar.appendChild(b);});
   c.appendChild(ar);
   // moje riječi + bilježnica
-  c.appendChild(el('div','lbl','Moje riječi za pisanje (odvojite zarezom, npr. imena, ljubimac)'));const ta=el('input');ta.type='text';ta.value=load('rijeci',[]).join(', ');ta.placeholder='npr. LUKA, MAZA, NONA';ta.style.cssText='width:100%;font:600 18px var(--body);padding:10px 12px;border-radius:12px;border:2px solid var(--line)';
+  c.appendChild(el('div','lbl','Moje riječi za pisanje (odvojite zarezom, npr. imena, ljubimac)'));const ta=el('input');ta.type='text';ta.value=load('rijeci',[]).join(', ');ta.placeholder='npr. LUKA, MAZA, NONA';ta.style.cssText='width:100%;box-sizing:border-box;font:600 18px var(--body);padding:10px 12px;border-radius:12px;border:2px solid var(--line)';
   ta.addEventListener('change',()=>{const v=ta.value.toUpperCase().split(',').map(x=>x.replace(/[^A-ZČĆĐŠŽ ]/g,'').trim()).filter(x=>x&&x.length<=14).slice(0,20);store('rijeci',v);ta.value=v.join(', ');toast('Spremljeno ✔');});c.appendChild(ta);
   const bn=load('biljeznica',[]).length;if(bn){c.appendChild(button('btn soft',`Obriši bilježnicu (${bn})`,()=>{store('biljeznica',[]);parentCorner();}));}
   const main=[...w.querySelectorAll('.card')].find(x=>x.querySelector('.ptab'))||w.querySelector('.card');if(main&&main.nextSibling)w.insertBefore(c,main.nextSibling);else w.appendChild(c);}
